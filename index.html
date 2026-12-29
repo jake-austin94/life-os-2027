@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0a0706">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <title>Life OS 2027</title>
 <style>
 /* The parts every look shares: sizes, places and behaviour. Photo, colors and letters live in looks/*.css. */
@@ -4165,14 +4166,6 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function localDefaults() {
     var o = { unit: 'ml', weekStart: 1, clock: 24 };
-    try {
-      var lang = navigator.language || 'en-US';
-      if (/-(US|LR|MM)$/i.test(lang)) o.unit = 'oz';
-      o.clock = new Intl.DateTimeFormat(lang, { hour: 'numeric' }).resolvedOptions().hour12 === false ? 24 : 12;
-      var loc = new Intl.Locale(lang), info = loc.getWeekInfo ? loc.getWeekInfo() : loc.weekInfo;
-      if (info && info.firstDay) o.weekStart = info.firstDay === 7 ? 0 : info.firstDay === 6 ? 6 : 1;
-      else if (/-(US|CA|MX|JP|BR|AU|PH|IL|IN|ZA|KR|TW|HK|CO|PE|VE|SA)$/i.test(lang)) o.weekStart = 0;
-    } catch (e) { }
     return o;
   }
   function blank() {
