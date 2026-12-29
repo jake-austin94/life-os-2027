@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://hsusrpcutidavgmagkch.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Life OS 2027</title>
 <style>
 /* The parts every look shares: sizes, places and behaviour. Photo, colors and letters live in looks/*.css. */
@@ -4372,6 +4372,9 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
     uid: uid,
     exportText: function () { sync(); return JSON.stringify({ app: 'life-os', v: VERSION, saved: new Date().toISOString(), data: state }, null, 1); },
     checkBackup: checkBackup,
+    look: look,
+    /* what came from the other device */
+    adopt: function (d) { var was = state; state = normalize(JSON.parse(JSON.stringify(d))); if (!write()) { state = was; return false; } emit('remote'); return true; },
     /* the copy of what could not be read, or null */
     damaged: function () { try { return localStorage.getItem(BAD); } catch (e) { return null; } },
     /* own: putting back what was here a moment ago, which may well be empty */
@@ -8809,10 +8812,10 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
         Promise.resolve(Notification.requestPermission()).then(function (r) { noteLine = r === 'granted' ? '' : 'Notifications were not allowed, so reminders stay off.'; set(function (x) { x.reminders = r === 'granted'; }); });
       } }, h('i'), h('span', { text: 'Remind me when a planned time arrives' }));
       var data;
-      if (confirmErase) data = h('div.confirm', { key: 'erase', role: 'alertdialog', 'aria-label': 'Erase everything' }, h('p', { text: 'Erase your plan, goals, habits, streaks, earnings, posts, workouts, food, water, supplements, books, people, focus time and journal?' }),
+      if (confirmErase) data = h('div.confirm', { key: 'erase', role: 'alertdialog', 'aria-label': 'Erase everything' }, h('p', { text: 'Erase your plan, goals, habits, streaks, earnings, posts, workouts, food, water, supplements, books, people, focus time and journal?' + (WP.sync.on() ? ' This clears this device and signs it out of syncing. The copy in your account stays.' : '') }),
         h('div.row-actions', null, h('button.btn.danger-solid', { type: 'button', text: 'Erase for good', 'data-fk': 's-erase2', onclick: function () {
           var before = S.exportText();
-          confirmErase = false; A.forget(); S.erase(); A.$('app').hidden = true; WP.welcome();
+          confirmErase = false; A.forget(); WP.sync.leave(); S.erase(); A.$('app').hidden = true; WP.welcome();
           A.toast('Everything erased', function () { S.importText(before, true); A.begin(); });
         } }),
           h('button.btn', { type: 'button', text: 'Keep my data', 'data-fk': 's-keep', onclick: function () { confirmErase = false; A.render(); } })));
@@ -8836,7 +8839,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
         } }),
         h('button.btn.ghost.danger', { type: 'button', 'data-fk': 's-erase', onclick: function () { confirmErase = true; A.render(); } }, icon('trash'), 'Erase everything'));
       A.patch(box, h('div.pageview.settingsview', null, bar('Settings'),
-        h('div.set-grid', null,
+        h('div.set-grid', null, WP.sync.panel(),
           h('section.panel.glass.lens', { 'aria-label': 'You and your days' }, h('h2', { text: 'You' }),
             row('Name', name),
             row('Week starts on', seg('Week starts on', [[0, 'Sunday'], [1, 'Monday'], [6, 'Saturday']], p.weekStart, function (v) { ui.week = null; set(function (x) { x.weekStart = v; }); }, 's-ws')),
@@ -8854,7 +8857,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
             h('p.help', { text: canNotify ? 'Only works while this planner is open.' : 'This browser cannot show notifications.' }),
             noteLine ? h('p.help.warn', { text: noteLine }) : null),
           h('section.panel.glass.lens', { 'aria-label': 'Your data' }, h('h2', { text: 'Your data' }),
-            h('p.help', { text: 'Saved in this browser only. Download a backup to move it or keep it safe.' }),
+            h('p.help', { text: 'Saved in this browser, and in your account when syncing is on. Download a backup now and then to keep it safe.' }),
             data)),
         h('p.credit', null, 'Photo: ' + getComputedStyle(document.documentElement).getPropertyValue('--by').replace(/["'']/g, '').trim() + ', Unsplash. Muscle drawing: react-native-body-highlighter, MIT licence. Fonts: SIL Open Font License.')));
     },
@@ -8899,7 +8902,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
       e.preventDefault(); A.keep('setup', null);
       S.change(function (s) { s.profile.setup = true; s.profile.name = field.value.trim().slice(0, 60); }, { silent: true });
       A.begin(); A.jumpToAsk();
-    } }, h('div.welcome-body', null, h('h1', { text: 'What\u2019s your name?' }), field), h('div.welcome-foot', null, h('span.grow'), h('button.btn.solid', { type: 'submit', text: 'Start' }))));
+    } }, h('div.welcome-body', null, h('h1', { text: 'What\u2019s your name?' }), field), h('div.welcome-foot', null, h('button.link', { type: 'button', text: 'Already set up? Sign in', 'data-fk': 'w-in', onclick: function () { WP.sync.ask(); } }), h('span.grow'), h('button.btn.solid', { type: 'submit', text: 'Start' }))));
     WP.glass.refresh(); setTimeout(function () { field.focus(); }, 30);
   };
 })();
@@ -9163,6 +9166,136 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
       h('button.btn.small' + (on ? '' : '.lit'), { type: 'button', key: 'x', 'data-fk': 'kc-t', 'aria-pressed': String(on), onclick: function () { tick(t); } }, icon('check'), on ? 'Trained' : 'I trained today'));
   };
   A.trainedOn = trained;
+})();
+</script>
+<script>
+/* Sync: one private copy of the planner per login, so the phone and the Mac show the same thing. Added for Jake.
+   Changes made in two places are put together, using the last copy both sides agreed on. The key below is the public one; the login is what gives access. */
+(function () {
+  'use strict';
+  var WP = window.WP, A = WP.app, h = A.h, icon = A.icon, S = WP.store, V = 1;
+  var URL_ = 'https://hsusrpcutidavgmagkch.supabase.co', KEY = 'sb_publishable_6siE0bLd6PzicL2QhR62Bg__MAyPjf5', LOGIN = 'lifeOS.v1.login', BASE = 'lifeOS.v1.base';
+  var busy = null, timer = 0, state = { text: '', bad: false }, told = false;
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); }
+  function copy(x) { return JSON.parse(JSON.stringify(x)); }
+  function plain(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function sorted(x) { if (Array.isArray(x)) return x.map(sorted); if (!plain(x)) return x; var o = {}; Object.keys(x).sort().forEach(function (k) { if (x[k] !== undefined) o[k] = sorted(x[k]); }); return o; }
+  function same(a, b) { return a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)); }
+
+  /* ---- putting two copies together. b: the last copy both had, or undefined ---- */
+  function listed(x) { return Array.isArray(x) && x.every(function (y) { return plain(y) && y.id; }); }
+  function merge(b, l, r, path) {
+    if (same(l, r)) return l; if (b !== undefined && same(b, l)) return r; if (b !== undefined && same(b, r)) return l;
+    if (plain(l) && plain(r)) return maps(plain(b) ? b : undefined, l, r, path);
+    if (listed(l) && listed(r)) {
+      var B = by(listed(b) ? b : []), L = by(l), R = by(r), m = maps(listed(b) ? B : undefined, L, R, path), ids = function (x, o) { return x.map(function (y) { return y.id; }).filter(function (i) { return o[i]; }); };
+      var moved = listed(b) && ids(l, B).join('\n') !== ids(b, L).join('\n'), one = moved ? l : r, two = moved ? r : l, order = one.map(function (y) { return y.id; }); two.forEach(function (y) { if (order.indexOf(y.id) < 0) order.push(y.id); });
+      return order.filter(function (i) { return m[i]; }).map(function (i) { return m[i]; });
+    }
+    if (typeof l === 'string' && typeof r === 'string' && /^journal\..*\.text$|\.note$/.test(path)) return WP.parse.joinTexts(typeof b === 'string' ? b : '', l, r);
+    return b === undefined ? r : l;
+  }
+  function by(l) { var o = Object.create(null); l.forEach(function (y) { o[y.id] = y; }); return o; }
+  function maps(b, l, r, path) {
+    var o = {}; Object.keys(l).concat(Object.keys(r)).forEach(function (k) {
+      if (k in o) return; var x = b ? b[k] : undefined;
+      if (l[k] === undefined) { if (x === undefined || !same(x, r[k])) o[k] = r[k]; }
+      else if (r[k] === undefined) { if (x === undefined || !same(x, l[k])) o[k] = l[k]; }
+      else o[k] = merge(x, l[k], r[k], path ? path + '.' + k : k);
+    }); return o;
+  }
+
+  /* ---- talking to the database ---- */
+  function fail(msg, code) { var e = new Error(msg); e.code = code; return e; }
+  function call(path, o) {
+    o = o || {}; var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 20000), hd = { apikey: KEY, 'Content-Type': 'application/json' }; if (o.token) hd.Authorization = 'Bearer ' + o.token; if (o.prefer) hd.Prefer = o.prefer;
+    return fetch(URL_ + path, { method: o.method || 'GET', headers: hd, body: o.body ? JSON.stringify(o.body) : undefined, signal: c.signal, cache: 'no-store', credentials: 'omit' })
+      .then(function (res) { return res.text().then(function (x) { var j = null; try { j = x ? JSON.parse(x) : null; } catch (e) { } if (!res.ok) throw fail((j && (j.msg || j.message || j.error_description)) || 'Error ' + res.status, res.status); return j; }); }, function () { throw fail('offline', 0); })
+      .finally(function () { clearTimeout(t); });
+  }
+  function keep(j) { var s = { access: j.access_token, refresh: j.refresh_token, until: Date.now() + (j.expires_in || 3600) * 1000, id: j.user.id, email: j.user.email }; put(LOGIN, s); return s; }
+  function signIn(email, pass) { return call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: pass } }).then(function (j) { var s = keep(j), b = get(BASE); if (b && b.user !== s.id) put(BASE, null); told = false; return s; }); }
+  function fresh(force) {
+    var s = get(LOGIN); if (!s) return Promise.reject(fail('out', 'out')); if (!force && s.until - Date.now() > 60000) return Promise.resolve(s);
+    return call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } }).then(keep, function (e) { if (e.code === 400 || e.code === 401 || e.code === 403) throw fail('again', 'again'); throw e; });
+  }
+  function rest(q, o) { return fresh().then(function (s) { return call('/rest/v1/life_os' + q, Object.assign({}, o, { token: s.access })).catch(function (e) { if (e.code !== 401) throw e; return fresh(true).then(function (n) { return call('/rest/v1/life_os' + q, Object.assign({}, o, { token: n.access })); }); }); }); }
+
+  /* ---- one round: take in what is new, then send what is new here ---- */
+  function base(uid) { var b = get(BASE); return b && b.user === uid && b.data ? b : null; }
+  function round(tries) {
+    var uid = get(LOGIN).id, me = '?user_id=eq.' + uid;
+    return rest(me + '&select=rev,v').then(function (l) {
+      var b = base(uid); if (!l.length) return null; if (l[0].v > V) throw fail('old', 'old');
+      return b && b.rev === l[0].rev ? { rev: b.rev } : rest(me + '&select=rev,v,data').then(function (x) { if (x[0].v > V) throw fail('old', 'old'); return x[0]; });
+    }).then(function (row) {
+      var b = base(uid), mine, sent; S.look(); mine = copy(S.get());
+      if (!get(LOGIN) || get(LOGIN).id !== uid) throw fail('out', 'out');
+      if (!row && !mine.profile.setup) return;
+      if (row && (row.data || !mine.profile.setup)) {
+        if (!row.data) { put(BASE, null); if (!tries) throw fail('busy', 409); return round(tries - 1); }
+        /* an empty planner here never wipes the saved one */
+        var got = mine.profile.setup ? merge(b ? b.data : undefined, mine, row.data, '') : row.data;
+        if (!same(got, mine) && !S.adopt(got)) throw fail('full', 'full');
+        b = { user: uid, rev: row.rev, data: row.data }; put(BASE, b);
+      }
+      sent = copy(S.get()); if (row && b && same(sent, b.data)) return;
+      var at = new Date().toISOString();
+      return (row ? rest(me + '&rev=eq.' + b.rev + '&select=rev', { method: 'PATCH', prefer: 'return=representation', body: { data: sent, v: V, rev: b.rev + 1, updated_at: at } })
+        : rest('?select=rev', { method: 'POST', prefer: 'return=representation', body: { user_id: uid, data: sent, v: V, rev: 1, updated_at: at } }).catch(function (e) { if (e.code === 409) return []; throw e; })).then(function (x) {
+          if (x && x.length) { put(BASE, { user: uid, rev: x[0].rev, data: sent }); return; }
+          if (!tries) throw fail('busy', 409); return round(tries - 1);   /* the other device was first: take that in and send again */
+        });
+    });
+  }
+  var SAY = { offline: 'You\u2019re offline. Changes are kept here and sync when you\u2019re back.', again: 'Sign in again to keep syncing.', old: 'The planner was updated. Refresh this page to keep syncing.', full: 'This browser\u2019s storage is full, so syncing stopped.' };
+  function show(text, bad) { var was = state.text; state = { text: text, bad: !!bad }; if (was !== text && A.ui.view === 'settings' && !A.$('app').hidden) A.render(); }
+  function run() {
+    if (!get(LOGIN) || !S.status.saving) return Promise.resolve(false); if (busy) return busy;
+    function go() { return get(LOGIN) ? round(4) : Promise.reject(fail('out', 'out')); }
+    busy = (navigator.locks ? navigator.locks.request('lifeOS.sync', go) : go()).then(function () { show('Synced at ' + WP.dates.fmtTime(A.nowMin(), A.profile().clock)); return true; }, function (e) {
+      if (e.code === 'out') return false; show(SAY[e.message] || 'Couldn\u2019t sync just now. It tries again by itself.', e.message !== 'offline');
+      if ((e.code === 'again' || e.code === 'old') && !told) { told = true; if (!A.$('app').hidden) A.toast(SAY[e.message]); } return false;
+    }).finally(function () { busy = null; });
+    return busy;
+  }
+  function soon(ms) { clearTimeout(timer); timer = setTimeout(run, ms); }
+  S.on(function (why) { if (why === 'change') soon(1200); });
+  document.addEventListener('visibilitychange', function () { soon(0); }); window.addEventListener('online', function () { soon(0); }); window.addEventListener('focus', function () { soon(50); });
+  setInterval(function () { if (!document.hidden) run(); }, 20000); soon(300);
+
+  function leave() { var s = get(LOGIN); put(LOGIN, null); put(BASE, null); state = { text: '', bad: false }; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(function () { }); }
+
+  /* ---- screens ---- */
+  function ask() {
+    var old = get(LOGIN), f = { email: old ? old.email : '', pass: '', err: '', on: false };
+    A.openSheet('Sign in to sync', function (box) {
+      function send(e) {
+        e.preventDefault(); if (f.on) return; if (!f.email.trim() || !f.pass) { f.err = 'Type your email and password.'; draw(); return; }
+        f.on = true; f.err = ''; draw();
+        signIn(f.email.trim(), f.pass).then(function () { f.pass = ''; return (busy || Promise.resolve()).then(run); }).then(function (ok) { A.closeSheet(); A.toast(ok ? 'Syncing is on' : state.text || 'Signed in'); if (!A.$('app').hidden) A.render(); }, function (e2) { f.on = false; f.err = e2.message === 'offline' ? 'You seem to be offline. Try again in a moment.' : e2.code === 400 ? 'That email and password don\u2019t match.' : e2.code === 429 ? 'Too many tries. Wait a minute and try again.' : 'Couldn\u2019t sign in. Try again in a moment.'; draw(); });
+      }
+      function draw() {
+        A.patch(box, h('div.sheet-head', { key: 'h' }, h('h2', { text: 'Sign in to sync' }), h('button.icon-btn', { type: 'button', 'aria-label': 'Close', onclick: A.closeSheet }, icon('x'))),
+          h('form.wk-form', { key: 'f', onsubmit: send }, h('p.dim', { text: 'Use your CRM email and password.' }),
+            h('input.field', { type: 'email', name: 'email', value: f.email, placeholder: 'Email', 'aria-label': 'Email', autocomplete: 'username', 'data-fk': 'sy-e', 'data-draft': true, oninput: function () { f.email = this.value; } }),
+            h('input.field', { type: 'password', name: 'password', value: f.pass, placeholder: 'Password', 'aria-label': 'Password', autocomplete: 'current-password', 'data-fk': 'sy-p', 'data-draft': true, oninput: function () { f.pass = this.value; } }),
+            f.err ? h('p.err', { role: 'alert', text: f.err }) : null, h('div.sheet-foot', null, h('span.grow'), h('button.btn.lit', { type: 'submit', disabled: f.on, 'data-fk': 'sy-go', text: f.on ? 'Signing in\u2026' : 'Sign in' }))));
+      }
+      draw(); setTimeout(function () { var i = box.querySelector(f.email ? '[type=password]' : 'input'); if (i) i.focus(); }, 30);
+    }, 'sync');
+  }
+  WP.sync = {
+    leave: leave, run: run, ask: ask, merge: merge, on: function () { return !!get(LOGIN); },
+    panel: function () {
+      var s = get(LOGIN), again = state.text === SAY.again;
+      return h('section.panel.glass.lens', { key: 'sync', 'aria-label': 'Phone and Mac' }, h('h2', { text: 'Phone and Mac' }),
+        h('p.help' + (state.bad ? '.warn' : ''), { text: s ? state.text || 'Syncing\u2026' : 'Sign in on each device to see the same planner on both.' }), s ? h('p.help', { text: 'Signed in as ' + s.email }) : null,
+        h('div.data-actions', null, !s || again ? h('button.btn.lit', { type: 'button', 'data-fk': 'sy-in', text: 'Sign in to sync', onclick: ask }) : h('button.btn', { type: 'button', 'data-fk': 'sy-now', text: 'Sync now', onclick: run }),
+          s ? h('button.btn.ghost', { type: 'button', 'data-fk': 'sy-out', text: 'Sign out', onclick: function () { leave(); A.toast('Signed out. Your planner stays on this device.'); A.render(); } }) : null));
+    }
+  };
 })();
 </script>
 <script>WP.app.start();</script>
