@@ -1588,8 +1588,9 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 .wk-seven { display: flex; gap: .35rem; margin: .55rem 0; } .wk-seven i { flex: 1; max-width: 1.5rem; aspect-ratio: 1; border-radius: 50%; background: rgba(var(--on), .12); } .wk-seven .on { background: var(--ac); box-shadow: 0 0 .6rem rgba(var(--rgb), .6); } .wk-seven .now { box-shadow: inset 0 0 0 1.5px var(--ice); }
 .wk-mini + .wk-mini { margin-top: .6rem; } .wk-mini p { display: flex; justify-content: space-between; gap: .6rem; } .wk-mini p span { color: var(--mist); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wk-mini p b { font-weight: 600; white-space: nowrap; } .wk-mini .pbar { margin: .35rem 0; } .wk-mini small { color: var(--mist); font-size: .92rem; }
 .lconsist .btn { align-self: flex-start; margin-top: auto; } .lconsist .wk-big b { font-size: 2.4rem; }
+.wk-year { flex: none; } .wk-yr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.4rem; } .wk-stat small { display: block; color: var(--dim); font-size: .92rem; } .wk-tax { display: flex; justify-content: space-between; gap: .6rem; margin-top: .7rem; padding-top: .55rem; border-top: 1px solid var(--hair); } .wk-tax span { color: var(--mist); }
 @media (max-width: 760px) {
-  .workview { overflow: visible; } .wk-two, .wk-three { grid-template-columns: minmax(0, 1fr); min-height: 0; } .workview .list { max-height: none; overflow: visible; } .wk-row { min-height: 44px; } .wk-bars { min-height: 12rem; height: 12rem; gap: .35rem; } .wk-bars small { font-size: .72rem; } .wk-bars span { font-size: .72rem; }
+  .workview { overflow: visible; } .wk-yr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wk-yr .wk-stat b { font-size: 1.55rem; } .wk-two, .wk-three { grid-template-columns: minmax(0, 1fr); min-height: 0; } .workview .list { max-height: none; overflow: visible; } .wk-row { min-height: 44px; } .wk-bars { min-height: 12rem; height: 12rem; gap: .35rem; } .wk-bars small { font-size: .72rem; } .wk-bars span { font-size: .72rem; }
   .wk-heat { gap: .2rem; } .wk-heat > div { gap: .2rem; grid-template-rows: 2.6rem repeat(7, 2.2rem); } .wk-heat small { font-size: .7rem; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; } .wk-pick .seg { flex-wrap: wrap; } .wk-step .icon-btn { min-width: 44px; min-height: 44px; }
 }
 </style>
@@ -9019,7 +9020,8 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function focusOn(box, sel) { setTimeout(function () { var i = box.querySelector(sel || 'input'); if (i) i.focus(); }, 30); }
 
   /* ================= earnings ================= */
-  function sum(from, to) { return S.get().earnings.reduce(function (n, e) { return e.date >= from && e.date <= to ? n + e.amount : n; }, 0); }
+  function everything() { return S.get().earnings.concat(WP.bank.list()); }
+  function sum(from, to) { return everything().reduce(function (n, e) { return e.date >= from && e.date <= to ? n + e.amount : n; }, 0); }
   function money(t) {
     var w = weekOf(t), m = D.startOfMonth(t), me = D.addDays(D.addMonths(m, 1), -1), p = A.profile();
     return { week: { got: sum(w, D.addDays(w, 6)), goal: p.earnWeek, left: D.diffDays(t, D.addDays(w, 6)) + 1 }, month: { got: sum(m, me), goal: p.earnMonth, left: D.diffDays(t, me) + 1 } };
@@ -9057,25 +9059,32 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function moneyPanel(x, k, title, label) {
     return h('section.panel.glass.lens.wk-target', { key: k, 'aria-label': title }, h('div.head', { key: 'h' }, h('h2', { text: title }), targetBox(k, label)), h('p.wk-big', { key: 'b' }, h('b', { text: gbp(x.got) }), x.goal ? h('span', { text: ' of ' + gbp(x.goal) }) : null), pbar(x.goal ? x.got / x.goal : 0, x.goal ? Math.round(x.got / x.goal * 100) + ' percent of target' : 'No target'), h('p.dim', { key: 'g2', text: toGo(x) }));
   }
+  function round_(n) { return gbp(Math.round(n / 500) * 500); }
+  function yearPanel(y) {
+    function stat(k, v, l, more) { return h('div.wk-stat', { key: k }, h('b', { text: v }), h('span', { text: l }), more ? h('small', { text: more }) : null); }
+    return h('section.panel.glass.lens.wk-year', { key: 'y', 'aria-label': 'Tax year ' + y.name }, h('div.head', { key: 'h' }, h('h2', { text: 'Tax year ' + y.name }), h('span.meta', { text: many(y.left, 'day') + ' left' })),
+      h('div.wk-yr', { key: 's' }, stat('g', gbp(Math.round(y.got)), 'earned so far'), y.ahead ? stat('a', 'About ' + round_(y.ahead), 'projected by 5 April', y.high - y.low > 1000 ? 'Likely ' + round_(y.low) + ' to ' + round_(y.high) : '') : null, stat('p', gbp(Math.round(y.got - y.spent)), 'after expenses so far', gbp(Math.round(y.spent)) + ' spent from Starling'), y.last ? stat('l', gbp(Math.round(y.last)), 'earned in ' + y.lastName) : null));
+  }
   A.views.earnings = {
     render: function (box) {
-      var t = A.today(), m = money(t), l = S.get().earnings.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }), w = weekOf(t), weeks = [], i, d, top;
+      var t = A.today(), m = money(t), yr = WP.bank.year(t, S.get().earnings), l = everything().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }), w = weekOf(t), weeks = [], i, d, top;
       for (i = 7; i >= 0; i--) { d = D.addDays(w, -7 * i); weeks.push({ d: d, n: sum(d, D.addDays(d, 6)) }); }
       top = Math.max.apply(null, weeks.map(function (x) { return x.n; }).concat(m.week.goal || 0, 1));
       A.patch(box, h('div.pageview.workview', null, bar('Earnings', 'Add earnings', 'ea-add', function () { editEarning(null); }),
         h('div.wk-two', { key: 't' }, moneyPanel(m.week, 'earnWeek', 'This week', 'Weekly'), moneyPanel(m.month, 'earnMonth', D.MONTH_NAMES[D.parts(t).m - 1], 'Monthly')),
+        yr ? yearPanel(yr) : null,
         h('div.wk-two.fillup', { key: 'u' },
           h('section.panel.glass.lens', { key: 'c', 'aria-label': 'Last 8 weeks' }, h('div.head', null, h('h2', { text: 'Last 8 weeks' }), m.week.goal ? h('span.meta', { text: many(weeks.filter(function (x) { return x.n >= m.week.goal; }).length, 'week') + ' on target' }) : null),
             h('div.wk-bars', null, weeks.map(function (x) { return h('div', { key: x.d, title: 'Week of ' + short(x.d) + ': ' + gbp(x.n) }, h('small', { text: x.n ? gbp(Math.round(x.n)) : '' }), h('i' + (m.week.goal && x.n >= m.week.goal ? '.hit' : ''), { style: 'height:' + (x.n / top * 100).toFixed(1) + '%' }), h('span', { text: short(x.d) })); }))),
-          h('section.panel.glass.lens', { key: 'l', 'aria-label': 'What you earned' }, h('div.head', null, h('h2', { text: 'What you earned' })),
-            l.length ? h('ul.list.scroll.wk-list', null, l.slice(0, 200).map(function (e) { return h('li', { key: e.id }, h('button.wk-row', { type: 'button', 'data-fk': 'er-' + e.id, onclick: function () { editEarning(e.id); } }, h('span.wk-t', { text: e.note || 'Earnings', dir: 'auto' }), h('small', { text: D.label(e.date, t) }), h('b', { text: gbp(e.amount) }))); }))
+          h('section.panel.glass.lens', { key: 'l', 'aria-label': 'What you earned' }, h('div.head', null, h('h2', { text: 'What you earned' }), yr ? h('span.meta', { text: 'From Starling, before expenses' }) : null),
+            l.length ? h('ul.list.scroll.wk-list', null, l.slice(0, 200).map(function (e) { return h('li', { key: e.id }, h(e.bank ? 'div.wk-row' : 'button.wk-row', e.bank ? null : { type: 'button', 'data-fk': 'er-' + e.id, onclick: function () { editEarning(e.id); } }, h('span.wk-t', { text: e.note || 'Earnings', dir: 'auto' }), h('small', { text: D.label(e.date, t) + (e.bank ? ' \u00b7 Starling' : yr ? ' \u00b7 added by hand' : '') }), h('b', { text: gbp(e.amount) }))); }))
               : h('div.empty', null, h('p', { text: 'Add what you earn as jobs are done and it counts towards both targets.' }))))));
     }
   };
   A.earnCard = function (box) {
-    var m = money(A.today());
+    var m = money(A.today()), yr = WP.bank.year(A.today(), S.get().earnings);
     function line(k, x, l) { return h('div.wk-mini', { key: k }, h('p', null, h('span', { text: l }), h('b', { text: gbp(x.got) })), pbar(x.goal ? x.got / x.goal : 0, l + ' ' + gbp(x.got)), h('small', { text: toGo(x) })); }
-    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Earnings', 'earnings', 'ec-go'), h('button.icon-btn.small', { type: 'button', title: 'Add earnings', 'aria-label': 'Add earnings', 'data-fk': 'ec-add', onclick: function () { editEarning(null); } }, icon('plus'))), line('w', m.week, 'This week'), line('m', m.month, D.MONTH_NAMES[D.parts(A.today()).m - 1]));
+    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Earnings', 'earnings', 'ec-go'), h('button.icon-btn.small', { type: 'button', title: 'Add earnings', 'aria-label': 'Add earnings', 'data-fk': 'ec-add', onclick: function () { editEarning(null); } }, icon('plus'))), line('w', m.week, 'This week'), line('m', m.month, D.MONTH_NAMES[D.parts(A.today()).m - 1]), yr ? h('p.wk-tax', { key: 'y' }, h('span', { text: 'Tax year' }), h('b', { text: gbp(Math.round(yr.got)) })) : null);
   };
 
   /* ================= content ================= */
@@ -9166,6 +9175,51 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
       h('button.btn.small' + (on ? '' : '.lit'), { type: 'button', key: 'x', 'data-fk': 'kc-t', 'aria-pressed': String(on), onclick: function () { tick(t); } }, icon('check'), on ? 'Trained' : 'I trained today'));
   };
   A.trainedOn = trained;
+})();
+</script>
+<script>
+/* Income from the Starling feed in the CRM. Read only, kept on this device, never part of the synced planner. Added for Jake.
+   Money marked "not a customer" in the CRM is left out, and a payment that was sent straight back does not count. */
+(function () {
+  'use strict';
+  var WP = window.WP, D = WP.dates, S = WP.store, KEY = 'lifeOS.v1.bank', memo = null, raw = null;
+  function load() { var r = null; try { r = localStorage.getItem(KEY); } catch (e) { } if (r === raw) return memo; raw = r; try { memo = r ? JSON.parse(r) : null; } catch (e) { memo = null; } return memo; }
+  function day(iso) { return D.fromDate(new Date(iso)); }
+  function who(c) { return String(c || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().split(/\s+/).slice(0, 2).join(' '); }
+  function nice(c) { c = String(c || '').trim(); return c && c === c.toUpperCase() ? c.toLowerCase().replace(/(^|[\s&+'-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }) : c; }
+  /* both lists as they come from the CRM */
+  function build(ins, outs) {
+    var gone = {}, inn = [], out = [];
+    ins = ins.filter(function (x) { return x.state !== 'not_customer' && x.amount_pence > 0; }); outs = outs.filter(function (x) { return x.state !== 'not_expense' && x.business !== 'foner' && x.amount_pence > 0; });
+    outs.forEach(function (o) {
+      var t = Date.parse(o.occurred_at), hit = ins.filter(function (i) { var g = t - Date.parse(i.occurred_at); return !gone[i.id] && who(i.counterparty) && who(i.counterparty) === who(o.counterparty) && i.amount_pence === o.amount_pence && g >= 0 && g <= 45 * 864e5; }).sort(function (a, b) { return a.occurred_at < b.occurred_at ? 1 : -1; })[0];
+      if (hit) gone[hit.id] = 1; else out.push([day(o.occurred_at), o.amount_pence]);
+    });
+    ins.forEach(function (i) { if (!gone[i.id]) inn.push([i.id, day(i.occurred_at), i.amount_pence, nice(i.counterparty).slice(0, 60)]); });
+    return { at: Date.now(), inn: inn, out: out };
+  }
+  function yearOf(d) { var y = +d.slice(0, 4); return d >= y + '-04-06' ? y : y - 1; }
+  function add(l, a, z, at, am) { return l.reduce(function (n, x) { return x[at] >= a && x[at] <= z ? n + x[am] : n; }, 0) / 100; }
+  WP.bank = {
+    build: build, KEY: KEY,
+    stale: function () { var b = load(); return !b || Date.now() - b.at > 6e5; },
+    from: function () { return (yearOf(D.fromDate(new Date())) - 1) + '-04-05T00:00:00Z'; },
+    keep: function (ins, outs) { var b = build(ins, outs), was = load(); if (!b.inn.length && !was) return false; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { return false; } return !was || JSON.stringify([was.inn, was.out]) !== JSON.stringify([b.inn, b.out]); },
+    on: function () { return !!load(); },
+    /* the same shape as what is typed in by hand */
+    list: function () { var b = load(); return b ? b.inn.map(function (x) { return { id: 'bk-' + x[0], date: x[1], amount: x[2] / 100, note: x[3], bank: 1 }; }) : []; },
+    /* the tax year so far and where it is heading. extra: what was typed in by hand */
+    year: function (t, extra) {
+      var b = load(); if (!b) return null;
+      var y = yearOf(t), a = y + '-04-06', z = (y + 1) + '-04-05', pa = (y - 1) + '-04-06', pz = y + '-04-05', gone = D.diffDays(a, t) + 1, left = D.diffDays(t, z), hand = (extra || []).map(function (e) { return ['', e.date, Math.round(e.amount * 100)]; }), all = b.inn.concat(hand);
+      var got = add(all, a, t, 1, 2), last = add(all, pa, pz, 1, 2), back = (+t.slice(0, 4) - 1) + D.addDays(t, 1).slice(4), ways = [];
+      if (+D.addDays(t, 1).slice(0, 4) !== +t.slice(0, 4)) back = t.slice(0, 4) + D.addDays(t, 1).slice(4);
+      if (gone >= 30) ways.push(got / gone * left);                                                              /* the pace of this tax year */
+      if (gone >= 90) ways.push(add(all, D.addDays(t, -89), t, 1, 2) / 90 * left);                               /* the pace of the last 90 days */
+      if (last > 0) ways.push(back > pz ? 0 : add(all, back, pz, 1, 2));                                         /* what the same weeks brought last year */
+      return { name: y + '/' + String(y + 1).slice(2), got: got, spent: add(b.out, a, t, 0, 1), last: last, lastName: (y - 1) + '/' + String(y).slice(2), left: left, ahead: ways.length ? got + ways.reduce(function (n, x) { return n + x; }, 0) / ways.length : null, low: ways.length ? got + Math.min.apply(null, ways) : null, high: ways.length ? got + Math.max.apply(null, ways) : null };
+    }
+  };
 })();
 </script>
 <script>
@@ -9273,6 +9327,12 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   }
 
   /* ---- one round: take in what is new, then send what is new here ---- */
+  /* Starling income, straight from the CRM. Not everyone who signs in may read it, so an empty answer changes nothing. */
+  function bank() {
+    if (!WP.bank.stale() || !S.get().profile.setup) return; var uid = get(LOGIN).id;
+    function side(d) { return ask_('/rest/v1/bank_transactions?select=id,occurred_at,amount_pence,counterparty,state,business&direction=eq.' + d + '&bank_status=eq.SETTLED&occurred_at=gte.' + encodeURIComponent(WP.bank.from()) + '&order=occurred_at.desc&limit=1000'); }
+    return Promise.all([side('IN'), side('OUT')]).then(function (x) { if (!get(LOGIN) || get(LOGIN).id !== uid) return; if (x[0].length && WP.bank.keep(x[0], x[1]) && !A.$('app').hidden) A.redraw(); }, function (e) { if (e.message === 'offline' || e.code === 'again') throw e; });
+  }
   function base(uid) { var b = get(BASE); return b && b.user === uid && b.data ? b : null; }
   function round(tries) {
     var uid = get(LOGIN).id, me = '?user_id=eq.' + uid;
@@ -9303,7 +9363,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function show(text, bad) { var was = state.text; state = { text: text, bad: !!bad }; if (was !== text && A.ui.view === 'settings' && !A.$('app').hidden) A.render(); }
   function run() {
     if (!get(LOGIN) || !S.status.saving) return Promise.resolve(false); if (busy) return busy;
-    function go() { return get(LOGIN) ? round(4).then(hevy) : Promise.reject(fail('out', 'out')); }
+    function go() { return get(LOGIN) ? round(4).then(hevy).then(bank) : Promise.reject(fail('out', 'out')); }
     busy = (navigator.locks ? navigator.locks.request('lifeOS.sync', go) : go()).then(function () { show('Synced at ' + WP.dates.fmtTime(A.nowMin(), A.profile().clock)); return true; }, function (e) {
       if (e.code === 'out') return false; show(SAY[e.message] || 'Couldn\u2019t sync just now. It tries again by itself.', e.message !== 'offline');
       if ((e.code === 'again' || e.code === 'old') && !told) { told = true; if (!A.$('app').hidden) A.toast(SAY[e.message]); } return false;
@@ -9315,7 +9375,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   document.addEventListener('visibilitychange', function () { soon(0); }); window.addEventListener('online', function () { soon(0); }); window.addEventListener('focus', function () { soon(50); });
   setInterval(function () { if (!document.hidden) run(); }, 20000); soon(300);
 
-  function leave() { var s = get(LOGIN); put(LOGIN, null); put(BASE, null); put(HEVY, null); state = { text: '', bad: false }; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(function () { }); }
+  function leave() { var s = get(LOGIN); put(LOGIN, null); put(BASE, null); put(HEVY, null); put(WP.bank.KEY, null); state = { text: '', bad: false }; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(function () { }); }
 
   /* ---- screens ---- */
   function ask() {
