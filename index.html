@@ -9169,12 +9169,54 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
 })();
 </script>
 <script>
+/* Workouts from Hevy. A daily task copies them into the account; this turns them into the planner's own workouts. Added for Jake. */
+(function () {
+  'use strict';
+  var WP = window.WP, T = WP.train;
+  /* the same lift as one the planner already knows */
+  var SAME = { 'Bench Press (Barbell)': 'bench', 'Incline Bench Press (Dumbbell)': 'incline', 'Squat (Barbell)': 'squat', 'Deadlift (Barbell)': 'deadlift', 'Overhead Press (Barbell)': 'ohp', 'Bent Over Row (Barbell)': 'row', 'Pull Up': 'pullup', 'Lat Pulldown (Machine)': 'pulldown', 'Bicep Curl (Dumbbell)': 'curl', 'Lateral Raise (Dumbbell)': 'lateral', 'Chest Fly (Dumbbell)': 'fly', 'Triceps Dip': 'dip', 'Triceps Pushdown': 'pushdown', 'Leg Press (Machine)': 'legpress' };
+  /* first match wins. name, main muscles, helpers, kind */
+  var RULES = [
+    [/treadmill|running|cycling|bike|elliptical|stair|walking|rowing machine/i, 'quadriceps calves', 'hamstring', 'cardio'], [/dead hang|bar hold|farmer/i, 'forearm', 'trapezius upper-back', 'hold'], [/plank|wall sit/i, 'abs', 'obliques', 'hold'],
+    [/romanian|stiff|good morning/i, 'hamstring gluteal', 'lower-back'], [/rack pull/i, 'lower-back trapezius', 'gluteal hamstring forearm'], [/deadlift/i, 'hamstring gluteal lower-back', 'trapezius forearm'], [/glute ham/i, 'hamstring', 'gluteal lower-back', 'body'],
+    [/leg curl|hamstring curl/i, 'hamstring', ''], [/calf/i, 'calves', ''], [/leg extension/i, 'quadriceps', ''], [/hip thrust|glute|kickback \(leg/i, 'gluteal', 'hamstring'], [/squat|lunge|leg press|step up|split/i, 'quadriceps', 'gluteal adductors hamstring'],
+    [/knee raise|leg raise|crunch|sit up|ab wheel/i, 'abs', 'obliques'], [/wrist/i, 'forearm', ''], [/shrug/i, 'trapezius', 'forearm'],
+    [/triceps? dip|chest dip/i, 'chest triceps', 'deltoids', 'body'], [/tricep|skull|close grip/i, 'triceps', ''], [/rear delt|reverse fly|face pull/i, 'deltoids', 'upper-back trapezius'], [/lateral raise|front raise/i, 'deltoids', ''],
+    [/shoulder press|overhead press|arnold|military/i, 'deltoids', 'triceps'], [/chest fly|butterfly|pec deck|crossover/i, 'chest', 'deltoids'], [/bench press|chest press|push up/i, 'chest', 'deltoids triceps'],
+    [/curl/i, 'biceps', 'forearm'], [/pull ?up|chin ?up/i, 'upper-back', 'biceps trapezius forearm', 'body'], [/row|pulldown|pullover/i, 'upper-back', 'biceps trapezius forearm']
+  ];
+  function split(s) { return s ? s.split(' ') : []; }
+  function exercise(w, title) {
+    var id = SAME[title]; if (id && T.LIB.some(function (e) { return e.id === id; })) return id;
+    id = 'hv-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); if (w.exercises.some(function (e) { return e.id === id; })) return id;
+    var r = RULES.filter(function (x) { return x[0].test(title); })[0] || [0, '', ''];
+    w.exercises.push({ id: id, name: (title === 'Romanian Deadlift (Barbell)' ? 'Romanian Deadlift' : title).slice(0, 80), kind: r[3] || 'strength', main: split(r[1]), helpers: split(r[2]) }); return id;
+  }
+  function sid(r) { return 'hv-' + r.workout_id; }
+  function session(w, r) {
+    var at = Date.parse(r.data.start_time) || 0, x = { id: sid(r), date: r.day, plan: null, name: String(r.data.title || 'Workout').slice(0, 80), items: [], sets: [], done: true, at: at }, short = r.workout_id.slice(0, 8), n = 0;
+    (r.data.exercises || []).forEach(function (e) {
+      var work = (e.sets || []).filter(function (s) { return s.type !== 'warmup' && (s.reps > 0 || s.duration_seconds > 0 || s.distance_meters > 0); }), id, it; if (!e.title || !work.length) return;
+      id = exercise(w, e.title); it = x.items.filter(function (i) { return i.ex === id; })[0]; if (!it) x.items.push(it = { ex: id, sets: 0 }); it.sets = Math.min(20, it.sets + work.length);
+      work.forEach(function (s) { var y = { id: 'hv-' + short + '-' + n, ex: id, at: at + n++ * 1000 }; if (s.reps > 0) y.r = s.reps; if (s.weight_kg > 0) { y.w = s.weight_kg; y.u = 'kg'; } if (s.duration_seconds > 0) y.sec = s.duration_seconds; if (s.distance_meters > 0) { y.d = Math.round(s.distance_meters) / 1000; y.du = 'km'; } x.sets.push(y); });
+    });
+    return x.sets.length ? x : null;
+  }
+  function have() { return WP.store.get().workout.sessions.filter(function (s) { return /^hv-/.test(s.id); }).length; }
+  WP.hevy = {
+    have: have,
+    /* the same workout always gets the same id, so two devices never make it twice */
+    take: function (rows) { if (!rows.length) return; WP.store.change(function (s) { var w = s.workout; rows.slice().sort(function (a, b) { return a.data.start_time < b.data.start_time ? -1 : 1; }).forEach(function (r) { var x = r.removed ? null : session(w, r), i = -1; w.sessions.forEach(function (y, k) { if (y.id === sid(r)) i = k; }); if (i >= 0) { if (x) w.sessions[i] = x; else w.sessions.splice(i, 1); } else if (x) w.sessions.push(x); }); }); }
+  };
+})();
+</script>
+<script>
 /* Sync: one private copy of the planner per login, so the phone and the Mac show the same thing. Added for Jake.
    Changes made in two places are put together, using the last copy both sides agreed on. The key below is the public one; the login is what gives access. */
 (function () {
   'use strict';
   var WP = window.WP, A = WP.app, h = A.h, icon = A.icon, S = WP.store, V = 1;
-  var URL_ = 'https://hsusrpcutidavgmagkch.supabase.co', KEY = 'sb_publishable_6siE0bLd6PzicL2QhR62Bg__MAyPjf5', LOGIN = 'lifeOS.v1.login', BASE = 'lifeOS.v1.base';
+  var URL_ = 'https://hsusrpcutidavgmagkch.supabase.co', KEY = 'sb_publishable_6siE0bLd6PzicL2QhR62Bg__MAyPjf5', LOGIN = 'lifeOS.v1.login', BASE = 'lifeOS.v1.base', HEVY = 'lifeOS.v1.hevy';
   var busy = null, timer = 0, state = { text: '', bad: false }, told = false;
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function put(k, v) { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); }
@@ -9220,7 +9262,15 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     var s = get(LOGIN); if (!s) return Promise.reject(fail('out', 'out')); if (!force && s.until - Date.now() > 60000) return Promise.resolve(s);
     return call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } }).then(keep, function (e) { if (e.code === 400 || e.code === 401 || e.code === 403) throw fail('again', 'again'); throw e; });
   }
-  function rest(q, o) { return fresh().then(function (s) { return call('/rest/v1/life_os' + q, Object.assign({}, o, { token: s.access })).catch(function (e) { if (e.code !== 401) throw e; return fresh(true).then(function (n) { return call('/rest/v1/life_os' + q, Object.assign({}, o, { token: n.access })); }); }); }); }
+  function rest(q, o) { return ask_('/rest/v1/life_os' + q, o); }
+  function ask_(path, o) { return fresh().then(function (s) { return call(path, Object.assign({}, o, { token: s.access })).catch(function (e) { if (e.code !== 401) throw e; return fresh(true).then(function (n) { return call(path, Object.assign({}, o, { token: n.access })); }); }); }); }
+  /* workouts from Hevy: only what is new since last time, or all of them when some went missing here */
+  function hevy() {
+    var m = get(HEVY), uid = get(LOGIN).id, all = !m || m.user !== uid || WP.hevy.have() < m.n; if (!S.get().profile.setup) return;
+    return ask_('/rest/v1/life_os_hevy?select=workout_id,day,data,removed,saved_at&order=saved_at.asc' + (all ? '' : '&saved_at=gt.' + encodeURIComponent(m.at))).then(function (l) {
+      if (!l.length || !get(LOGIN) || get(LOGIN).id !== uid) return; WP.hevy.take(l); put(HEVY, { user: uid, at: l[l.length - 1].saved_at, n: WP.hevy.have() });
+    }, function (e) { if (e.message === 'offline' || e.code === 'again') throw e; });
+  }
 
   /* ---- one round: take in what is new, then send what is new here ---- */
   function base(uid) { var b = get(BASE); return b && b.user === uid && b.data ? b : null; }
@@ -9253,7 +9303,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function show(text, bad) { var was = state.text; state = { text: text, bad: !!bad }; if (was !== text && A.ui.view === 'settings' && !A.$('app').hidden) A.render(); }
   function run() {
     if (!get(LOGIN) || !S.status.saving) return Promise.resolve(false); if (busy) return busy;
-    function go() { return get(LOGIN) ? round(4) : Promise.reject(fail('out', 'out')); }
+    function go() { return get(LOGIN) ? round(4).then(hevy) : Promise.reject(fail('out', 'out')); }
     busy = (navigator.locks ? navigator.locks.request('lifeOS.sync', go) : go()).then(function () { show('Synced at ' + WP.dates.fmtTime(A.nowMin(), A.profile().clock)); return true; }, function (e) {
       if (e.code === 'out') return false; show(SAY[e.message] || 'Couldn\u2019t sync just now. It tries again by itself.', e.message !== 'offline');
       if ((e.code === 'again' || e.code === 'old') && !told) { told = true; if (!A.$('app').hidden) A.toast(SAY[e.message]); } return false;
@@ -9265,7 +9315,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   document.addEventListener('visibilitychange', function () { soon(0); }); window.addEventListener('online', function () { soon(0); }); window.addEventListener('focus', function () { soon(50); });
   setInterval(function () { if (!document.hidden) run(); }, 20000); soon(300);
 
-  function leave() { var s = get(LOGIN); put(LOGIN, null); put(BASE, null); state = { text: '', bad: false }; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(function () { }); }
+  function leave() { var s = get(LOGIN); put(LOGIN, null); put(BASE, null); put(HEVY, null); state = { text: '', bad: false }; if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(function () { }); }
 
   /* ---- screens ---- */
   function ask() {
@@ -9291,7 +9341,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     panel: function () {
       var s = get(LOGIN), again = state.text === SAY.again;
       return h('section.panel.glass.lens', { key: 'sync', 'aria-label': 'Phone and Mac' }, h('h2', { text: 'Phone and Mac' }),
-        h('p.help' + (state.bad ? '.warn' : ''), { text: s ? state.text || 'Syncing\u2026' : 'Sign in on each device to see the same planner on both.' }), s ? h('p.help', { text: 'Signed in as ' + s.email }) : null,
+        h('p.help' + (state.bad ? '.warn' : ''), { text: s ? state.text || 'Syncing\u2026' : 'Sign in on each device to see the same planner on both.' }), s ? h('p.help', { text: 'Signed in as ' + s.email + (WP.hevy.have() ? '. ' + WP.hevy.have() + ' workouts from Hevy.' : '') }) : null,
         h('div.data-actions', null, !s || again ? h('button.btn.lit', { type: 'button', 'data-fk': 'sy-in', text: 'Sign in to sync', onclick: ask }) : h('button.btn', { type: 'button', 'data-fk': 'sy-now', text: 'Sync now', onclick: run }),
           s ? h('button.btn.ghost', { type: 'button', 'data-fk': 'sy-out', text: 'Sign out', onclick: function () { leave(); A.toast('Signed out. Your planner stays on this device.'); A.render(); } }) : null));
     }
