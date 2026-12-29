@@ -7,8 +7,16 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://hsusrpcutidavgmagkch.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; font-src data:; connect-src https://hsusrpcutidavgmagkch.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Life OS 2027</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Life OS">
+<meta name="application-name" content="Life OS">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 /* The parts every look shares: sizes, places and behaviour. Photo, colors and letters live in looks/*.css. */
 :root {
@@ -1588,7 +1596,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 .wk-seven { display: flex; gap: .35rem; margin: .55rem 0; } .wk-seven i { flex: 1; max-width: 1.5rem; aspect-ratio: 1; border-radius: 50%; background: rgba(var(--on), .12); } .wk-seven .on { background: var(--ac); box-shadow: 0 0 .6rem rgba(var(--rgb), .6); } .wk-seven .now { box-shadow: inset 0 0 0 1.5px var(--ice); }
 .wk-mini + .wk-mini { margin-top: .6rem; } .wk-mini p { display: flex; justify-content: space-between; gap: .6rem; } .wk-mini p span { color: var(--mist); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wk-mini p b { font-weight: 600; white-space: nowrap; } .wk-mini .pbar { margin: .35rem 0; } .wk-mini small { color: var(--mist); font-size: .92rem; }
 .lconsist .btn { align-self: flex-start; margin-top: auto; } .lconsist .wk-big b { font-size: 2.4rem; }
-.wk-year { flex: none; } .wk-yr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.4rem; } .wk-stat small { display: block; color: var(--dim); font-size: .92rem; } .wk-tax { display: flex; justify-content: space-between; gap: .6rem; margin-top: .7rem; padding-top: .55rem; border-top: 1px solid var(--hair); } .wk-tax span { color: var(--mist); }
+.wk-year { flex: none; } .wk-vat { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--hair); } .wk-vat p { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: .4rem; } .wk-vat p span { color: var(--mist); } .wk-vat small { display: block; margin-top: .4rem; font-size: .92rem; color: var(--dim); } .wk-vat.near small, .wk-vat.over small, .wk-warn { color: #ffc27a; font-weight: 500; } .wk-warn { margin-top: .5rem; font-size: .92rem; } .wk-yr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.4rem; } .wk-stat small { display: block; color: var(--dim); font-size: .92rem; } .wk-tax { display: flex; justify-content: space-between; gap: .6rem; margin-top: .7rem; padding-top: .55rem; border-top: 1px solid var(--hair); } .wk-tax span { color: var(--mist); }
 @media (max-width: 760px) {
   .workview { overflow: visible; } .wk-yr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wk-yr .wk-stat b { font-size: 1.55rem; } .wk-two, .wk-three { grid-template-columns: minmax(0, 1fr); min-height: 0; } .workview .list { max-height: none; overflow: visible; } .wk-row { min-height: 44px; } .wk-bars { min-height: 12rem; height: 12rem; gap: .35rem; } .wk-bars small { font-size: .72rem; } .wk-bars span { font-size: .72rem; }
   .wk-heat { gap: .2rem; } .wk-heat > div { gap: .2rem; grid-template-rows: 2.6rem repeat(7, 2.2rem); } .wk-heat small { font-size: .7rem; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; } .wk-pick .seg { flex-wrap: wrap; } .wk-step .icon-btn { min-width: 44px; min-height: 44px; }
@@ -9060,10 +9068,14 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     return h('section.panel.glass.lens.wk-target', { key: k, 'aria-label': title }, h('div.head', { key: 'h' }, h('h2', { text: title }), targetBox(k, label)), h('p.wk-big', { key: 'b' }, h('b', { text: gbp(x.got) }), x.goal ? h('span', { text: ' of ' + gbp(x.goal) }) : null), pbar(x.goal ? x.got / x.goal : 0, x.goal ? Math.round(x.got / x.goal * 100) + ' percent of target' : 'No target'), h('p.dim', { key: 'g2', text: toGo(x) }));
   }
   function round_(n) { return gbp(Math.round(n / 500) * 500); }
+  /* HMRC looks at any 12 months, not the tax year */
+  var VAT = 90000, VAT_NEAR = 80000;
+  function vat(y) { var room = VAT - y.roll; return { state: room < 0 ? 'over' : y.roll >= VAT_NEAR ? 'near' : '', text: room < 0 ? 'Over the ' + gbp(VAT) + ' VAT limit by ' + gbp(Math.ceil(-room)) + '. You may have to register: check with your accountant now.' : y.roll >= VAT_NEAR ? 'Close to the VAT limit: ' + gbp(Math.floor(room)) + ' left before ' + gbp(VAT) + '.' : gbp(Math.floor(room)) + ' below the ' + gbp(VAT) + ' VAT limit' }; }
+  function vatRow(y) { var v = vat(y); return h('div.wk-vat' + (v.state ? '.' + v.state : ''), { key: 'v' }, h('p', { key: 'a' }, h('span', { text: 'Last 12 months' }), h('b', { text: gbp(Math.round(y.roll)) })), pbar(y.roll / VAT, Math.round(y.roll / VAT * 100) + ' percent of the VAT limit'), h('small', { key: 'c', text: v.text })); }
   function yearPanel(y) {
     function stat(k, v, l, more) { return h('div.wk-stat', { key: k }, h('b', { text: v }), h('span', { text: l }), more ? h('small', { text: more }) : null); }
     return h('section.panel.glass.lens.wk-year', { key: 'y', 'aria-label': 'Tax year ' + y.name }, h('div.head', { key: 'h' }, h('h2', { text: 'Tax year ' + y.name }), h('span.meta', { text: many(y.left, 'day') + ' left' })),
-      h('div.wk-yr', { key: 's' }, stat('g', gbp(Math.round(y.got)), 'earned so far'), y.ahead ? stat('a', 'About ' + round_(y.ahead), 'projected by 5 April', y.high - y.low > 1000 ? 'Likely ' + round_(y.low) + ' to ' + round_(y.high) : '') : null, stat('p', gbp(Math.round(y.got - y.spent)), 'after expenses so far', gbp(Math.round(y.spent)) + ' spent from Starling'), y.last ? stat('l', gbp(Math.round(y.last)), 'earned in ' + y.lastName) : null));
+      h('div.wk-yr', { key: 's' }, stat('g', gbp(Math.round(y.got)), 'earned so far'), y.ahead ? stat('a', 'About ' + round_(y.ahead), 'projected by 5 April', y.high - y.low > 1000 ? 'Likely ' + round_(y.low) + ' to ' + round_(y.high) : '') : null, stat('p', gbp(Math.round(y.got - y.spent)), 'after expenses so far', gbp(Math.round(y.spent)) + ' spent from Starling'), y.last ? stat('l', gbp(Math.round(y.last)), 'earned in ' + y.lastName) : null), vatRow(y));
   }
   A.views.earnings = {
     render: function (box) {
@@ -9084,7 +9096,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   A.earnCard = function (box) {
     var m = money(A.today()), yr = WP.bank.year(A.today(), S.get().earnings);
     function line(k, x, l) { return h('div.wk-mini', { key: k }, h('p', null, h('span', { text: l }), h('b', { text: gbp(x.got) })), pbar(x.goal ? x.got / x.goal : 0, l + ' ' + gbp(x.got)), h('small', { text: toGo(x) })); }
-    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Earnings', 'earnings', 'ec-go'), h('button.icon-btn.small', { type: 'button', title: 'Add earnings', 'aria-label': 'Add earnings', 'data-fk': 'ec-add', onclick: function () { editEarning(null); } }, icon('plus'))), line('w', m.week, 'This week'), line('m', m.month, D.MONTH_NAMES[D.parts(A.today()).m - 1]), yr ? h('p.wk-tax', { key: 'y' }, h('span', { text: 'Tax year' }), h('b', { text: gbp(Math.round(yr.got)) })) : null);
+    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Earnings', 'earnings', 'ec-go'), h('button.icon-btn.small', { type: 'button', title: 'Add earnings', 'aria-label': 'Add earnings', 'data-fk': 'ec-add', onclick: function () { editEarning(null); } }, icon('plus'))), line('w', m.week, 'This week'), line('m', m.month, D.MONTH_NAMES[D.parts(A.today()).m - 1]), yr ? h('p.wk-tax', { key: 'y' }, h('span', { text: 'Tax year' }), h('b', { text: gbp(Math.round(yr.got)) })) : null, yr && vat(yr).state ? h('p.wk-warn', { key: 'v', text: vat(yr).text }) : null);
   };
 
   /* ================= content ================= */
@@ -9217,7 +9229,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
       if (gone >= 30) ways.push(got / gone * left);                                                              /* the pace of this tax year */
       if (gone >= 90) ways.push(add(all, D.addDays(t, -89), t, 1, 2) / 90 * left);                               /* the pace of the last 90 days */
       if (last > 0) ways.push(back > pz ? 0 : add(all, back, pz, 1, 2));                                         /* what the same weeks brought last year */
-      return { name: y + '/' + String(y + 1).slice(2), got: got, spent: add(b.out, a, t, 0, 1), last: last, lastName: (y - 1) + '/' + String(y).slice(2), left: left, ahead: ways.length ? got + ways.reduce(function (n, x) { return n + x; }, 0) / ways.length : null, low: ways.length ? got + Math.min.apply(null, ways) : null, high: ways.length ? got + Math.max.apply(null, ways) : null };
+      return { roll: add(all, D.addDays(t, -364), t, 1, 2), name: y + '/' + String(y + 1).slice(2), got: got, spent: add(b.out, a, t, 0, 1), last: last, lastName: (y - 1) + '/' + String(y).slice(2), left: left, ahead: ways.length ? got + ways.reduce(function (n, x) { return n + x; }, 0) / ways.length : null, low: ways.length ? got + Math.min.apply(null, ways) : null, high: ways.length ? got + Math.max.apply(null, ways) : null };
     }
   };
 })();
