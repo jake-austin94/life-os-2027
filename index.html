@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Life OS 2027</title>
 <style>
 /* The parts every look shares: sizes, places and behaviour. Photo, colors and letters live in looks/*.css. */
@@ -1568,6 +1569,29 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 .suppsview .bigpill.on { background: radial-gradient(75% 95% at 24% 42%, rgba(255, 100, 30, .58), rgba(255, 84, 24, .12) 82%), var(--glass-bg); }
 .readview > .readgrid > .nowbook { background: radial-gradient(80% 50% at 50% 34%, rgba(255, 104, 36, .5), rgba(255, 84, 24, .1) 75%, transparent), var(--glass-bg); }
 
+/* ---------- work and consistency, added for Jake ---------- */
+.workview { overflow-y: auto; scrollbar-width: thin; }
+.wk-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; flex: none; } .wk-two.fillup { flex: 1; min-height: 20rem; }
+.wk-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; flex: 1; min-height: 22rem; }
+.workview .head { align-items: center; } .workview .list { flex: 1; min-height: 0; overflow-y: auto; } .workview .panel > .btn { margin-top: .8rem; flex: none; }
+.wk-big b { font: var(--count); font-size: 3rem; letter-spacing: -.03em; } .wk-big span { color: var(--mist); font-size: 1.05rem; }
+.wk-goal { display: flex; align-items: center; gap: .6rem; color: var(--mist); } .wk-goal .field.num { width: 7rem; }
+.wk-bars { flex: 1; min-height: 11rem; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .7rem; } .wk-bars > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-height: 0; gap: .35rem; text-align: center; }
+.wk-bars small { font-size: .84rem; color: var(--mist); } .wk-bars span { font-size: .84rem; color: var(--dim); white-space: nowrap; flex: none; } .wk-bars i { width: 100%; max-width: 3.2rem; min-height: 3px; border-radius: .4rem .4rem .2rem .2rem; background: rgba(var(--on), .24); flex-shrink: 1; } .wk-bars i.hit { background: linear-gradient(180deg, var(--second), var(--ac)); box-shadow: 0 0 1rem rgba(var(--rgb), .5); }
+.wk-list li { display: flex; align-items: center; gap: .6rem; } .wk-sub h3 { margin: .7rem 0 .15rem; }
+.wk-row { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; align-items: center; text-align: left; padding: .5rem .2rem; border-radius: .6rem; } .wk-row .wk-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wk-row small { grid-area: 2 / 1; color: var(--mist); font-size: .92rem; } .wk-row b { grid-area: 1 / 2 / 3 / 3; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wk-step { display: flex; align-items: center; gap: .3rem; color: var(--mist); white-space: nowrap; }
+.wk-form { display: grid; gap: .9rem; margin: 1rem 0; } .wk-pick { display: grid; gap: .4rem; } .wk-pick > span { color: var(--mist); } .wk-pick .seg { justify-self: start; } .wk-pick .known { justify-content: flex-start; } .wk-pick .chip[aria-pressed=true] { background: rgba(var(--rgb), .45); box-shadow: inset 0 0 0 1px rgba(var(--rgb), .9); }
+.wk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.2rem; align-content: center; } .wk-stat b { display: block; font: var(--count); font-size: 2rem; } .wk-stat span { color: var(--mist); }
+.wk-heat { display: grid; grid-template-columns: auto repeat(12, minmax(0, 1fr)); gap: .4rem; } .wk-heat > div { display: grid; grid-template-rows: 1.4rem repeat(7, 2rem); gap: .4rem; align-items: center; } .wk-heat small { font-size: .82rem; color: var(--dim); text-align: center; white-space: nowrap; } .wk-heat span { color: var(--mist); font-size: .92rem; padding-right: .5rem; }
+.wk-heat button { width: 100%; height: 100%; border-radius: .5rem; background: rgba(var(--on), .1); } .wk-heat button.on { background: linear-gradient(180deg, var(--second), var(--ac)); box-shadow: 0 0 .7rem rgba(var(--rgb), .45); } .wk-heat button.now { outline: 2px solid var(--ice); outline-offset: 1px; } .wk-heat button:disabled { opacity: .35; }
+.wk-seven { display: flex; gap: .35rem; margin: .55rem 0; } .wk-seven i { flex: 1; max-width: 1.5rem; aspect-ratio: 1; border-radius: 50%; background: rgba(var(--on), .12); } .wk-seven .on { background: var(--ac); box-shadow: 0 0 .6rem rgba(var(--rgb), .6); } .wk-seven .now { box-shadow: inset 0 0 0 1.5px var(--ice); }
+.wk-mini + .wk-mini { margin-top: .6rem; } .wk-mini p { display: flex; justify-content: space-between; gap: .6rem; } .wk-mini p span { color: var(--mist); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wk-mini p b { font-weight: 600; white-space: nowrap; } .wk-mini .pbar { margin: .35rem 0; } .wk-mini small { color: var(--mist); font-size: .92rem; }
+.lconsist .btn { align-self: flex-start; margin-top: auto; } .lconsist .wk-big b { font-size: 2.4rem; }
+@media (max-width: 760px) {
+  .workview { overflow: visible; } .wk-two, .wk-three { grid-template-columns: minmax(0, 1fr); min-height: 0; } .workview .list { max-height: none; overflow: visible; } .wk-row { min-height: 44px; } .wk-bars { min-height: 12rem; height: 12rem; gap: .35rem; } .wk-bars small { font-size: .72rem; } .wk-bars span { font-size: .72rem; }
+  .wk-heat { gap: .2rem; } .wk-heat > div { gap: .2rem; grid-template-rows: 2.6rem repeat(7, 2.2rem); } .wk-heat small { font-size: .7rem; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; } .wk-pick .seg { flex-wrap: wrap; } .wk-step .icon-btn { min-width: 44px; min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -1653,7 +1677,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
       if (k === 1) return 'Tomorrow';
       if (k === -1) return 'Yesterday';
     }
-    var p = parts(s), out = (opts.long ? DAY_NAMES : DAY_SHORT)[dow(s)] + ', ' + (opts.long ? MONTH_NAMES : MONTH_SHORT)[p.m - 1] + ' ' + p.d;
+    var p = parts(s), out = (opts.long ? DAY_NAMES : DAY_SHORT)[dow(s)] + ', ' + p.d + ' ' + (opts.long ? MONTH_NAMES : MONTH_SHORT)[p.m - 1];
     if (opts.year || (today && Math.abs(diffDays(today, s)) > 300)) out += ', ' + p.y;
     return out;
   }
@@ -2469,7 +2493,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
     if (rep) {
       take('\\b(?:in|during|throughout|all(?:\\s+of)?)\\s+(' + MONTH + ')(?:\\s+(20\\d{2}))?(?!\\s*\\d{1,2}(?:' + ORD + ')?(?![\\d:]|\\s?(?:am|pm)\\b))', function (m) { repMonth = { mo: monthIndex(m[1]), y: m[2] ? +m[2] : null }; });
       take('\\b(?:until|till|til|through|thru|ending|up\\s+to)\\s+(?:the\\s+)?(?:(end\\s+of)\\s+)?(?:(' + MONTH + ')(?:\\s+(\\d{1,2})' + ORD + '?(?![\\d:]|\\s?(?:am|pm)\\b))?|(\\d{1,2})' + ORD + '?\\s+(?:of\\s+)?(' + MONTH + ')|(\\d{1,2})\\/(\\d{1,2}))(?:,?\\s+(20\\d{2}))?', function (m) {
-        var mo = m[6] ? +m[6] : monthIndex(m[2] || m[5]), d = m[3] || m[4] || m[7], y = m[8] ? +m[8] : null, r;
+        var mo = m[7] ? +m[7] : monthIndex(m[2] || m[5]), d = m[3] || m[4] || m[6], y = m[8] ? +m[8] : null, r;
         if (d) r = resolveMD(mo, +d, y);
         else { r = resolveMD(mo, 1, y); if (r) r = m[1] || /^(?:through|thru)/i.test(m[0]) ? D.ymd(+r.slice(0, 4), mo, D.daysInMonth(+r.slice(0, 4), mo)) : D.addDays(r, -1); }
         if (!r) return false; repTo = r;
@@ -2500,12 +2524,12 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
       if (!r) return false; setSpan(r, m);
     }) ||
     take('\\b(?:from\\s+|on\\s+)?(\\d{1,2})\\/(\\d{1,2})\\s*' + SPAN + '\\s*(\\d{1,2})\\/(\\d{1,2})(?![\\/\\d])', function (m) {
-      var r = spanMD(+m[1], +m[2], +m[3], +m[4], null); if (!r) return false; setSpan(r, m);
+      var r = spanMD(+m[2], +m[1], +m[4], +m[3], null); if (!r) return false; setSpan(r, m);
     });
     /* dates written with numbers */
     if (!explicit) take('\\b(?:on\\s+|by\\s+)?(20\\d{2})-(\\d{1,2})-(\\d{1,2})\\b', function (m) { if (!D.isValid(+m[1], +m[2], +m[3])) return false; setDate(D.ymd(+m[1], +m[2], +m[3]), m); });
     if (!explicit) take('\\b(?:on\\s+|by\\s+)?(\\d{1,2})\\/(\\d{1,2})(?:\\/(\\d{4}|\\d{2}))?(?![\\/\\d])(?!\\s*(?:cups?|lbs?|tsp|tbsp|kg|inch|in|miles?|of|marathon|price|off|pint|gallon|tank|done|full|rating|stars?|teaspoons?|pounds?|batch|dozen|loaf|pan|bag|bottle|glass|hour|day|mile|size)\\b)', function (m) {
-      var mo = +m[1], d = +m[2], y = m[3] ? (m[3].length === 2 ? 2000 + (+m[3]) : +m[3]) : null, t;
+      var mo = +m[2], d = +m[1], y = m[3] ? (m[3].length === 2 ? 2000 + (+m[3]) : +m[3]) : null, t;
       if (mo > 12 && d <= 12) { t = mo; mo = d; d = t; }
       var r = resolveMD(mo, d, y); if (!r) return false; setDate(r, m);
     });
@@ -4172,8 +4196,8 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
     var d = localDefaults();
     return {
       v: VERSION,
-      profile: { name: '', setup: false, unit: d.unit, target: d.unit === 'oz' ? 64 * WP.parse.OZ : 2000, weekStart: d.weekStart, clock: d.clock, reminders: false, sound: false, glass: { oz: 8, ml: 250 }, sizes: { oz: [4, 16, 24], ml: [125, 500, 750] }, lengths: [25, 50, 90], weekView: 'week', weight: d.unit === 'oz' ? 'lb' : 'kg', dist: d.unit === 'oz' ? 'mi' : 'km', cal: null, pro: null, lift: null, chart: 'lift', cards: null, areas: {}, bookGoal: null, readGoal: null, money: null, sleepGoal: null },
-      items: [], water: {}, food: {}, scale: {}, habits: [], goals: [], focus: { sessions: [], active: null }, journal: {}, workout: WP.train.blank(), supps: [], books: [], streaks: [], people: [], money: { savings: [], bills: [], spent: {} }, sleep: {}
+      profile: { name: '', setup: false, unit: d.unit, target: d.unit === 'oz' ? 64 * WP.parse.OZ : 2000, weekStart: d.weekStart, clock: d.clock, reminders: false, sound: false, glass: { oz: 8, ml: 250 }, sizes: { oz: [4, 16, 24], ml: [125, 500, 750] }, lengths: [25, 50, 90], weekView: 'week', weight: d.unit === 'oz' ? 'lb' : 'kg', dist: d.unit === 'oz' ? 'mi' : 'km', cal: null, pro: null, lift: null, chart: 'lift', cards: null, areas: {}, bookGoal: null, readGoal: null, money: null, sleepGoal: null, earnWeek: null, earnMonth: null, postGoals: {}, trainGoal: null },
+      items: [], water: {}, food: {}, scale: {}, habits: [], goals: [], focus: { sessions: [], active: null }, journal: {}, workout: WP.train.blank(), earnings: [], posts: [], trained: {}, supps: [], books: [], streaks: [], people: [], money: { savings: [], bills: [], spent: {} }, sleep: {}
     };
   }
   function arr(x) { return Array.isArray(x) ? x : []; }
@@ -4252,6 +4276,11 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
       return o;
     });
     var life = WP.kit.clean(d, uid, D.fromDate(new Date())); Object.keys(life).forEach(function (k) { b[k] = life[k]; });
+    ['earnWeek', 'earnMonth'].forEach(function (k) { b.profile[k] = p[k] > 0 && p[k] <= 1e7 ? Math.round(p[k] * 100) / 100 : null; }); b.profile.trainGoal = p.trainGoal >= 1 && p.trainGoal <= 7 ? Math.round(p.trainGoal) : null;
+    ['rr', 'foner', 'me'].forEach(function (k) { var n = obj(p.postGoals)[k]; if (n >= 1 && n <= 50) b.profile.postGoals[k] = Math.round(n); });
+    b.earnings = arr(d.earnings).filter(function (x) { return x && D.isDateStr(x.date) && x.amount > 0 && x.amount <= 1e7; }).map(function (x) { return { id: String(x.id || uid()), date: x.date, amount: Math.round(x.amount * 100) / 100, note: str(x.note, 200) }; });
+    b.posts = arr(d.posts).filter(function (x) { return x && str(x.title, 300).trim() && ['rr', 'foner', 'me'].indexOf(x.brand) >= 0; }).map(function (x) { var st = ['idea', 'made', 'posted'].indexOf(x.stage) >= 0 ? x.stage : 'idea', c = D.isDateStr(x.created) ? x.created : D.fromDate(new Date()); return { id: String(x.id || uid()), title: str(x.title, 300), brand: x.brand, stage: st, on: arr(x.on).filter(function (q) { return typeof q === 'string'; }).slice(0, 10).map(function (q) { return q.slice(0, 30); }), created: c, date: st === 'posted' ? (D.isDateStr(x.date) ? x.date : c) : null }; });
+    b.trained = dateMap(d.trained, function (v) { return v ? 1 : null; });
     var f = obj(d.focus), a = f.active;
     b.focus.sessions = arr(f.sessions).filter(function (s) { return s && D.isDateStr(s.date) && s.minutes > 0; }).map(function (s) { return { id: String(s.id || uid()), date: s.date, minutes: Math.round(s.minutes), label: str(s.label, 300), at: +s.at || 0 }; });
     if (a && a.start > 0 && a.length > 0) b.focus.active = { start: +a.start, length: +a.length, pausedAt: a.pausedAt > 0 ? +a.pausedAt : null, paused: +a.paused || 0, itemId: a.itemId ? String(a.itemId) : null, label: str(a.label, 300) };
@@ -4329,7 +4358,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
     try { d = JSON.parse(text); } catch (e) { throw new Error('That file could not be read as a planner backup.'); }
     if (!d || typeof d !== 'object' || !(d.app === 'life-os' && d.data) && !(d.profile && d.items)) throw new Error('That file is not a planner backup.');
     s = normalize(d.data || d); w = s.workout;
-    s._any = ['items', 'goals', 'habits', 'supps', 'books', 'streaks', 'people'].some(function (k) { return s[k].length; }) || ['water', 'food', 'scale', 'journal', 'sleep'].some(function (k) { return Object.keys(s[k]).length; }) || s.focus.sessions.length > 0 || w.sessions.length > 0 || w.plans.length > 0 || w.exercises.length > 0 || s.money.savings.length > 0 || s.money.bills.length > 0 || Object.keys(s.money.spent).length > 0;
+    s._any = ['items', 'goals', 'habits', 'supps', 'books', 'streaks', 'people', 'earnings', 'posts'].some(function (k) { return s[k].length; }) || ['water', 'food', 'scale', 'journal', 'sleep', 'trained'].some(function (k) { return Object.keys(s[k]).length; }) || s.focus.sessions.length > 0 || w.sessions.length > 0 || w.plans.length > 0 || w.exercises.length > 0 || s.money.savings.length > 0 || s.money.bills.length > 0 || Object.keys(s.money.spent).length > 0;
     return s;
   }
   function checkBackup(text) { var s = readBackup(text); if (!s._any) throw new Error('That backup has nothing in it, so nothing was changed.'); delete s._any; return s; }
@@ -4754,9 +4783,9 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
 (function () {
   'use strict';
   var WP = window.WP, D = WP.dates, S = WP.store, P = WP.parse, C = WP.change;
-  var MENUS = [['today', 'Today'], ['week', 'Week'], ['body', 'Body'], ['reading', 'Reading'], ['goals', 'Goals'], ['people', 'People'], ['journal', 'Journal']], FEW = 4;   /* on a phone the first four stay in the bar */
+  var MENUS = [['today', 'Today'], ['week', 'Week'], ['body', 'Body'], ['work', 'Work'], ['reading', 'Reading'], ['goals', 'Goals'], ['people', 'People'], ['journal', 'Journal']], FEW = 4;   /* on a phone the first four stay in the bar */
   /* a menu can hold a few screens, shown as tabs on top */
-  var GROUPS = { body: [['training', 'Overview'], ['workout', 'Workout'], ['food', 'Food'], ['supps', 'Supplements'], ['progress', 'Progress']], goals: [['goals', 'Goals'], ['habits', 'Habits'], ['streaks', 'Streaks']], journal: [['journal', 'Journal'], ['focus', 'Focus']] }, OFF = { body: 'body', reading: 'mind', people: 'people' };
+  var GROUPS = { body: [['training', 'Overview'], ['workout', 'Workout'], ['consistency', 'Consistency'], ['food', 'Food'], ['supps', 'Supplements'], ['progress', 'Progress']], work: [['earnings', 'Earnings'], ['content', 'Content']], goals: [['goals', 'Goals'], ['habits', 'Habits'], ['streaks', 'Streaks']], journal: [['journal', 'Journal'], ['focus', 'Focus']] }, OFF = { body: 'body', reading: 'mind', people: 'people' };
   function menuOf(v) { for (var k in GROUPS) if (GROUPS[k].some(function (x) { return x[0] === v; })) return k; return v; }
   function menusOn() { return MENUS.filter(function (m) { return (views[m[0]] || GROUPS[m[0]]) && S.get().profile.areas[OFF[m[0]]] !== false; }); }
   function firstOf(m) { return GROUPS[m] ? GROUPS[m][0][0] : m; }
@@ -5007,9 +5036,9 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
      returns a function that puts only those back, so nothing done since (or in another tab) is lost. ---- */
   function snap(s) {
     var m = {};
-    ['items', 'goals', 'habits', 'supps', 'books', 'streaks', 'people'].forEach(function (k) { s[k].forEach(function (x, i) { m[k + '\n' + x.id] = [JSON.stringify(x), i]; }); });
+    ['items', 'goals', 'habits', 'supps', 'books', 'streaks', 'people', 'earnings', 'posts'].forEach(function (k) { s[k].forEach(function (x, i) { m[k + '\n' + x.id] = [JSON.stringify(x), i]; }); });
     s.focus.sessions.forEach(function (x, i) { m['sessions\n' + x.id] = [JSON.stringify(x), i]; });
-    ['water', 'journal', 'food', 'scale', 'sleep'].forEach(function (k) { Object.keys(s[k]).forEach(function (d) { m[k + '\n' + d] = [JSON.stringify(s[k][d]), 0]; }); });
+    ['water', 'journal', 'food', 'scale', 'sleep', 'trained'].forEach(function (k) { Object.keys(s[k]).forEach(function (d) { m[k + '\n' + d] = [JSON.stringify(s[k][d]), 0]; }); });
     ['exercises', 'plans', 'sessions'].forEach(function (k) { s.workout[k].forEach(function (x, i) { m['w.' + k + '\n' + x.id] = [JSON.stringify(x), i]; }); });
     ['week', 'dates', 'rests', 'timer'].forEach(function (k) { m['w.' + k + '\n'] = [JSON.stringify(s.workout[k]), 0]; });
     m['money\n'] = [JSON.stringify(s.money), 0]; m['profile\n'] = [JSON.stringify(s.profile), 0];
@@ -5030,7 +5059,7 @@ i.now { background: var(--lamp); box-shadow: 0 0 .5rem rgba(var(--rgb), .9); }
             var at = d[0].indexOf('\n'), kind = d[0].slice(0, at), id = d[0].slice(at + 1), was = d[1], list, i, pos = -1;
             if (kind.slice(0, 2) === 'w.' && !id) { s2.workout[kind.slice(2)] = JSON.parse(was[0]); return; }
             if (kind === 'profile' || kind === 'money') { s2[kind] = JSON.parse(was[0]); return; }
-            if (kind === 'water' || kind === 'journal' || kind === 'food' || kind === 'scale' || kind === 'sleep') { if (was) s2[kind][id] = JSON.parse(was[0]); else delete s2[kind][id]; return; }
+            if (kind === 'water' || kind === 'journal' || kind === 'food' || kind === 'scale' || kind === 'sleep' || kind === 'trained') { if (was) s2[kind][id] = JSON.parse(was[0]); else delete s2[kind][id]; return; }
             list = kind === 'sessions' ? s2.focus.sessions : kind.slice(0, 2) === 'w.' ? s2.workout[kind.slice(2)] : s2[kind];
             for (i = 0; i < list.length; i++) if (list[i].id === id) { pos = i; break; }
             if (!was) { if (pos >= 0) list.splice(pos, 1); }
@@ -6666,7 +6695,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
     function add(area, name, v, sub, more) { out.push(Object.assign({ area: area, name: name, v: v, sub: sub || '' }, more || {})); }
     function lately(map, test) { return Object.keys(map).some(function (d) { return d >= from && d <= date && (!test || test(map[d])); }); }
     /* body */
-    if (x && x.sets.length) add('body', x.name, T.isDone(x) ? 1 : Math.min(1, x.sets.length / Math.max(1, T.setsIn(x.items))), many(x.sets.length, 'set'), { go: 'training' }); else if (plan && plan !== 'rest') add('body', plan.name, 0, 'not started', { go: 'training' });
+    if (x && x.sets.length) add('body', x.name, T.isDone(x) ? 1 : Math.min(1, x.sets.length / Math.max(1, T.setsIn(x.items))), many(x.sets.length, 'set'), { go: 'training' }); else if (s.trained[date]) add('body', 'Trained', 1, 'ticked', { go: 'consistency' }); else if (plan && plan !== 'rest') add('body', plan.name, 0, 'not started', { go: 'training' });
     if ((o = s.supps.filter(function (q) { return K.suppDue(q, date); })).length) { n = o.filter(function (q) { return q.log[date]; }).length; add('body', 'Supplements', n / o.length, n + ' of ' + o.length, { go: 'supps' }); }
     if (lately(s.water)) { n = A.waterOn(date); add('body', 'Water', n / p.target, A.fmtWater(n) + ' of ' + A.fmtWater(p.target, true), { go: 'today' }); }
     if (lately(s.food)) { o = F.total(s.food[date]); if (p.pro) add('body', 'Protein', o.pro / p.pro, Math.round(o.pro) + ' of ' + p.pro + ' g', { go: 'food' }); else add('body', 'Food', o.n ? 1 : 0, o.n ? many(o.n, 'thing') + ' logged' : 'nothing logged', { go: 'food' }); }
@@ -6688,7 +6717,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   A.dayLines = lines; A.dayScore = dayScore;
 
   /* ================= the ring ================= */
-  var GO = { body: 'training', mind: 'reading', work: 'week', people: 'people' }, R = 170, el = {}, shown = null, counting = 0;
+  var GO = { body: 'training', mind: 'reading', work: 'earnings', people: 'people' }, R = 170, el = {}, shown = null, counting = 0;
   function pt(deg, r) { var a = deg * Math.PI / 180; return (200 + Math.cos(a) * r).toFixed(2) + ' ' + (200 + Math.sin(a) * r).toFixed(2); }
   function arc(a, z, r) { return 'M' + pt(a, r) + 'A' + r + ' ' + r + ' 0 ' + (z - a > 180 ? 1 : 0) + ' 1 ' + pt(z, r); }
   function onAreas() { return K.AREAS.filter(function (a) { return live(a) && A.profile().areas[a] !== false; }); }
@@ -6737,8 +6766,8 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   function place(btn, l) { A.panel(btn, 'Counts for', function () { return h('div.poplist', { key: 'l' }, K.AREAS.filter(live).map(function (a) { return h('button.poprow' + (a === l.area ? '.sel' : ''), { type: 'button', key: a, onclick: function () { A.closePop(true); A.change(function (s) { var x = l.item ? A.findItem(l.item, s) : A.byId(s.habits, l.habit); if (x) x.area = a; }); } }, icon(a), h('span', { text: K.AREA_NAMES[a] })); })); }); }
 
   /* ================= cards ================= */
-  var CARDS = [['plan', 'Today\u2019s plan'], ['training', 'Training'], ['supps', 'Supplements'], ['book', 'Reading'], ['water', 'Water'], ['habits', 'Habits'], ['people', 'People'], ['streaks', 'Streaks']], MAX = 4;
-  var BASE = ['supps', 'book', 'water'];
+  var CARDS = [['plan', 'Today\u2019s plan'], ['training', 'Training'], ['earn', 'Earnings'], ['content', 'Content'], ['consist', 'Consistency'], ['supps', 'Supplements'], ['book', 'Reading'], ['water', 'Water'], ['habits', 'Habits'], ['people', 'People'], ['streaks', 'Streaks']], MAX = 4;
+  var BASE = ['earn', 'content', 'consist', 'water'];
   function cards() {
     var got = A.profile().cards, l = got ? got.filter(function (c) { return CARDS.some(function (x) { return x[0] === c.id; }); }) : [];
     CARDS.forEach(function (c) { if (!l.some(function (x) { return x.id === c[0]; })) l.push({ id: c[0], on: got ? false : c[0] === 'plan' || c[0] === 'training' || BASE.indexOf(c[0]) >= 0 }); });
@@ -6765,15 +6794,15 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
       el.num = h('button.rnum', { type: 'button', 'data-fk': 'score', onclick: explain }, el.val, el.sub); el.ring = h('div.dayring', { id: 'ring' }, el.art, el.num, el.names);
       el.left = h('div.lleft'); el.mid = h('div.lmid', null, el.ring); el.train = h('section.stage.small.glass.lens', { 'aria-label': 'Today\u2019s workout' });
       el.supps = h('section.suppcard.glass.lens', { 'aria-label': 'Supplements' }); el.book = h('section.bookcard.panel.glass.lens', { 'aria-label': 'Reading' });
-      ['people', 'streaks'].forEach(function (k) { el[k] = h('section.panel.glass.lens.l' + k, { 'aria-label': K.AREA_NAMES[k] || 'Streaks' }); });
+      [['people', 'People'], ['streaks', 'Streaks'], ['earn', 'Earnings'], ['content', 'Content'], ['consist', 'Consistency']].forEach(function (k) { el[k[0]] = h('section.panel.glass.lens.l' + k[0], { 'aria-label': k[1] }); });
       el.row = h('div.lrow'); el.edit = h('button.icon-btn.arr', { type: 'button', title: 'Choose and order these cards', 'aria-label': 'Choose and order these cards', 'data-fk': 'arrange', onclick: function () { arrange(this); } }, icon('cards'));
-      [[el.train, 'workout'], [el.book, 'reading'], [el.people, 'people'], [el.streaks, 'streaks']].forEach(function (x) { x[0].addEventListener('click', function (e) { if (!e.target.closest('button, input, a, .ed') && !A.editing() && e.target.isConnected) A.go(x[1]); }); });
+      [[el.train, 'workout'], [el.book, 'reading'], [el.people, 'people'], [el.streaks, 'streaks'], [el.earn, 'earnings'], [el.content, 'content'], [el.consist, 'consistency']].forEach(function (x) { x[0].addEventListener('click', function (e) { if (!e.target.closest('button, input, a, .ed') && !A.editing() && e.target.isConnected) A.go(x[1]); }); });
       buildRing(); return el.root = h('div.lifeview', null, el.left, el.mid, el.train, el.row, el.edit);
     },
     draw: function () {
-      var l = cards(), on = {}, row; l.forEach(function (c) { on[c.id] = c.on; }); row = l.filter(function (c) { return c.on && c.id !== 'plan' && c.id !== 'training'; }).slice(0, MAX).map(function (c) { return { supps: el.supps, book: el.book, water: el.p.water, habits: el.p.habits, people: el.people, streaks: el.streaks }[c.id]; });
+      var l = cards(), on = {}, row; l.forEach(function (c) { on[c.id] = c.on; }); row = l.filter(function (c) { return c.on && c.id !== 'plan' && c.id !== 'training'; }).slice(0, MAX).map(function (c) { return { supps: el.supps, book: el.book, water: el.p.water, habits: el.p.habits, people: el.people, streaks: el.streaks, earn: el.earn, content: el.content, consist: el.consist }[c.id]; });
       place_(el.left, [el.p.top].concat(on.plan ? [el.p.plan] : [])); place_(el.row, row); el.train.hidden = !on.training; el.root.classList.toggle('norow', !row.length); el.root.classList.toggle('four', row.length > 3);
-      drawRing(); if (on.training) A.home.stage(el.train, 4); if (on.supps) A.suppRow(el.supps); if (on.book) A.bookCard(el.book); if (on.people && A.peopleCard) A.peopleCard(el.people); if (on.streaks && A.streakCard) A.streakCard(el.streaks);
+      drawRing(); if (on.training) A.home.stage(el.train, 4); if (on.supps) A.suppRow(el.supps); if (on.book) A.bookCard(el.book); if (on.people && A.peopleCard) A.peopleCard(el.people); if (on.streaks && A.streakCard) A.streakCard(el.streaks); if (on.earn) A.earnCard(el.earn); if (on.content) A.contentCard(el.content); if (on.consist) A.consistCard(el.consist);
     },
     again: function () { shown = null; }, spot: function () { return el.ring; }
   };
@@ -7196,14 +7225,14 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
             next.length ? h('ul.list.scroll', { key: 'l' }, next.map(function (x) { return h('li', { key: x.key }, h('button.cu', { type: 'button', 'data-fk': 'cu-' + x.key, onclick: function () { if (x.id) editPerson(x.id); else A.openDay(x.date); } }, h('span.cu-d', null, h('small', { text: D.MONTH_SHORT[+x.date.slice(5, 7) - 1] }), h('b', { text: +x.date.slice(8) })), h('span.cu-w', null, h('b', { text: x.text, dir: 'auto' }), h('small', { text: D.diffDays(t, x.date) < 2 ? D.label(x.date, t) + (x.time != null ? ', ' + D.fmtTime(x.time, A.profile().clock) : '') : x.time != null ? D.DAY_NAMES[D.dow(x.date)] + ', ' + D.fmtTime(x.time, A.profile().clock) : 'In ' + many(D.diffDays(t, x.date), 'day') })))); }))
               : h('div.empty', { key: 'e' }, h('p', { text: 'Birthdays and plans with people show here.' })),
             h('button.example', { type: 'button', key: 'x', text: 'call ' + l[0].p.name.split(' ')[0] + ' Sunday at 5', onclick: function () { var v = this.textContent; A.jumpToAsk(); A.fillSay(v); } })))
-          : h('div.bigempty.glass.lens', { key: 'e' }, h('div.fan.faces', { 'aria-hidden': 'true' }, [['M', .35], ['D', .7], ['S', 1], ['J', .55], ['A', .2]].map(function (x) { return face({ name: x[0] }, { warm: x[1] }); })), h('h2', { text: 'Add the people you want to stay close to' }), h('div.known', null, ['Mom', 'Dad', 'Partner', 'Best friend', 'Brother', 'Sister'].map(function (n) { return h('button.chip', { type: 'button', text: n, onclick: function () { editPerson(null, n); } }); })), h('button.link', { type: 'button', text: 'or type \u201ccalled Mom\u201d', onclick: function () { A.jumpToAsk(); A.fillSay('called Mom'); } }))));
+          : h('div.bigempty.glass.lens', { key: 'e' }, h('div.fan.faces', { 'aria-hidden': 'true' }, [['M', .35], ['D', .7], ['S', 1], ['J', .55], ['A', .2]].map(function (x) { return face({ name: x[0] }, { warm: x[1] }); })), h('h2', { text: 'Add the people you want to stay close to' }), h('div.known', null, ['Mum', 'Dad', 'Partner', 'Best friend', 'Brother', 'Sister'].map(function (n) { return h('button.chip', { type: 'button', text: n, onclick: function () { editPerson(null, n); } }); })), h('button.link', { type: 'button', text: 'or type \u201ccalled Mum\u201d', onclick: function () { A.jumpToAsk(); A.fillSay('called Mum'); } }))));
     }
   };
   A.peopleCard = function (box) {
     var t = A.today(), l = order(S.get().people);
     A.patch(box, h('div.head', { key: 'h' }, A.cardHead('People', 'people', 'pc-go'), h('button.icon-btn.small', { type: 'button', title: 'Add someone', 'aria-label': 'Add someone', 'data-fk': 'pc-add', onclick: function () { editPerson(null); } }, icon('plus'))),
       l.length ? h('ul.minis.scroll', { key: 'l' }, l.slice(0, 6).map(function (x) { return h('li', { key: x.p.id }, face(x.p, x.f), h('span.mini-w', null, h('b', { text: x.p.name, dir: 'auto' }), h('small', { text: x.f.said })), x.p.log[t] ? null : h('button.btn.small', { type: 'button', text: 'Called', 'data-fk': 'pq-' + x.p.id, onclick: function () { talk(x.p.id, 'called'); } })); }))
-        : h('div.empty', { key: 'e' }, h('button.example', { type: 'button', text: 'called Mom', onclick: function () { A.fillSay('called Mom'); } })));
+        : h('div.empty', { key: 'e' }, h('button.example', { type: 'button', text: 'called Mum', onclick: function () { A.fillSay('called Mum'); } })));
   };
 })();
 
@@ -7217,7 +7246,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   var root = null, home = null, life = null, el = {}, glass = null, lastFrac = null, recog = null, focusOn = null, sizing = false, saying = false;
   /* speaking only shows where the browser can really allow it: not on a plain http address */
   var SR = (window.isSecureContext || location.protocol === 'file:') && (window.SpeechRecognition || window.webkitSpeechRecognition);
-  var EXAMPLES = ['call mom Sunday at 5', 'legs tomorrow at 6am', 'dentist Jan 14 at 2pm for 45 min'], TRY = 'read 20 pages, took creatine, call mom Sunday';
+  var EXAMPLES = ['call mum Sunday at 5', 'legs tomorrow at 6am', 'dentist Jan 14 at 2pm for 45 min'], TRY = 'read 20 pages, took creatine, call mom Sunday';
   function setLike() { return A.profile().weight === 'kg' ? 'bench 3x8 at 80' : 'bench 3x8 at 185'; }
   var rd = A.reader({ id: 'say', draft: 'say', date: viewDay, commands: true, names: true, redraw: function () { preview(); }, focus: function () { el.say.focus(); } });
 
@@ -7534,7 +7563,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   }
   function drawTop() {
     var now = new Date(), hr = now.getHours(), name = A.profile().name.trim();
-    el.date.textContent = D.DAY_NAMES[now.getDay()] + ', ' + D.MONTH_NAMES[now.getMonth()] + ' ' + now.getDate();
+    el.date.textContent = D.DAY_NAMES[now.getDay()] + ', ' + now.getDate() + ' ' + D.MONTH_NAMES[now.getMonth()];
     if (ui.view === 'training') { A.patch(el.hi, 'Body'); el.hi.style.fontSize = ''; el.say.placeholder = 'Type a set, a run or a meal'; return; }
     A.patch(el.hi, 'Good ' + (hr < 5 ? 'evening' : hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening') + (name ? ', ' : ''), name ? A.edit({ key: 'name', text: name, value: name, label: 'Your name', title: 'Change your name', max: 60, cls: 'ename', save: function (v) {
       A.toast(v ? 'Hello, ' + v : 'Name removed', A.change(function (s) { s.profile.name = v; }));
@@ -8780,7 +8809,7 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
         Promise.resolve(Notification.requestPermission()).then(function (r) { noteLine = r === 'granted' ? '' : 'Notifications were not allowed, so reminders stay off.'; set(function (x) { x.reminders = r === 'granted'; }); });
       } }, h('i'), h('span', { text: 'Remind me when a planned time arrives' }));
       var data;
-      if (confirmErase) data = h('div.confirm', { key: 'erase', role: 'alertdialog', 'aria-label': 'Erase everything' }, h('p', { text: 'Erase your plan, goals, habits, streaks, workouts, food, water, supplements, books, people, focus time and journal?' }),
+      if (confirmErase) data = h('div.confirm', { key: 'erase', role: 'alertdialog', 'aria-label': 'Erase everything' }, h('p', { text: 'Erase your plan, goals, habits, streaks, earnings, posts, workouts, food, water, supplements, books, people, focus time and journal?' }),
         h('div.row-actions', null, h('button.btn.danger-solid', { type: 'button', text: 'Erase for good', 'data-fk': 's-erase2', onclick: function () {
           var before = S.exportText();
           confirmErase = false; A.forget(); S.erase(); A.$('app').hidden = true; WP.welcome();
@@ -8966,6 +8995,175 @@ window.BODY={"front":{"chest":"M272.91 422.84c-18.95-17.19-22-57-12.64-78.79 5.5
   };
 })();
 
+</script>
+<script>
+/* Work: what was earned against a weekly and a monthly target, and what was posted for each brand.
+   Consistency: the days trained each week, from logged workouts or a single tick. Added for Jake. */
+(function () {
+  'use strict';
+  var WP = window.WP, A = WP.app, h = A.h, icon = A.icon, D = WP.dates, S = WP.store, T = WP.train, form = null, shown = null;
+  var BRANDS = [['rr', 'Roof & Render'], ['foner', 'foner'], ['me', 'Personal brand']], STAGES = [['idea', 'Idea'], ['made', 'Made'], ['posted', 'Posted']], NEXT = { idea: 'made', made: 'posted' };
+  var PLACES = ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'LinkedIn'];
+  function many(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function gbp(n) { var r = Math.round(n * 100) / 100; return '\u00a3' + r.toLocaleString('en-GB', r % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function short(d) { var p = D.parts(d); return p.d + ' ' + D.MONTH_SHORT[p.m - 1]; }
+  function weekOf(d) { return D.startOfWeek(d, A.profile().weekStart); }
+  function nameOf(b) { return BRANDS.filter(function (x) { return x[0] === b; })[0][1]; }
+  function head(t) { return h('div.sheet-head', { key: 'h' }, h('h2', { text: t }), h('button.icon-btn', { type: 'button', 'aria-label': 'Close', 'data-fk': 'sh-x', onclick: A.leaveSheet }, icon('x'))); }
+  function bar(t, btn, fk, fn) { return h('div.bar', { key: 'bar' }, h('h1.title.fadein', { text: t }), h('span.grow'), h('button.btn.lit', { type: 'button', 'data-fk': fk, onclick: fn }, icon('plus'), btn)); }
+  function pbar(v, say) { return h('div.pbar', { role: 'img', 'aria-label': say }, h('i', { style: 'width:' + (Math.max(0, Math.min(1, v)) * 100).toFixed(1) + '%' })); }
+  function setProfile(k, v, said) { var u = A.change(function (s) { s.profile[k] = v; }); if (u) A.toast(said || 'Target saved', u); }
+  function focusOn(box, sel) { setTimeout(function () { var i = box.querySelector(sel || 'input'); if (i) i.focus(); }, 30); }
+
+  /* ================= earnings ================= */
+  function sum(from, to) { return S.get().earnings.reduce(function (n, e) { return e.date >= from && e.date <= to ? n + e.amount : n; }, 0); }
+  function money(t) {
+    var w = weekOf(t), m = D.startOfMonth(t), me = D.addDays(D.addMonths(m, 1), -1), p = A.profile();
+    return { week: { got: sum(w, D.addDays(w, 6)), goal: p.earnWeek, left: D.diffDays(t, D.addDays(w, 6)) + 1 }, month: { got: sum(m, me), goal: p.earnMonth, left: D.diffDays(t, me) + 1 } };
+  }
+  function toGo(x) { return !x.goal ? 'No target set yet' : x.got >= x.goal ? (x.got > x.goal ? gbp(x.got - x.goal) + ' over target' : 'Target reached') : gbp(x.goal - x.got) + ' to go, ' + many(x.left, 'day') + ' left'; }
+  function amount(v) { var n = parseFloat(String(v).replace(/[\u00a3,\s]/g, '')); return /^[\u00a3\d.,\s]+$/.test(String(v).trim()) && n > 0 && n <= 1e7 ? Math.round(n * 100) / 100 : null; }
+  function editEarning(id) {
+    var e = id && A.byId(S.get().earnings, id); form = { amount: e ? String(e.amount) : '', note: e ? e.note : '', date: e ? e.date : A.today(), bad: false };
+    A.openSheet(e ? 'Change earnings' : 'Add earnings', function (box) {
+      var f = form;
+      function save() {
+        var n = amount(f.amount), u; if (n == null) { f.bad = true; draw(); focusOn(box); return; }
+        u = A.change(function (s) { var y = id && A.byId(s.earnings, id); if (!y) { y = { id: S.uid() }; s.earnings.push(y); } y.amount = n; y.note = f.note.trim(); y.date = f.date; });
+        A.closeSheet(); if (u) A.toast(id ? 'Saved' : gbp(n) + ' added', u);
+      }
+      function enter(ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } }
+      function draw() {
+        A.patch(box, head(e ? 'Change earnings' : 'What did you earn?'), h('div.wk-form', { key: 'f' },
+          h('input.field.big', { type: 'text', inputmode: 'decimal', value: f.amount, placeholder: '\u00a3 amount', 'aria-label': 'Amount in pounds', 'aria-invalid': f.bad ? 'true' : null, 'data-fk': 'ea-n', 'data-draft': true, maxlength: 14, autocomplete: 'off', oninput: function () { f.amount = this.value; f.bad = false; }, onkeydown: enter }),
+          f.bad ? h('p.err', { key: 'er', text: 'Type an amount, like 650.' }) : null,
+          h('input.field', { type: 'text', value: f.note, placeholder: 'Job or note (optional)', 'aria-label': 'Job or note', 'data-fk': 'ea-t', 'data-draft': true, maxlength: 200, autocomplete: 'off', oninput: function () { f.note = this.value; }, onkeydown: enter }),
+          h('div.sincebox', { key: 'd' }, h('span', { text: 'Earned on' }), A.dayButton({ fk: 'ea-d', date: f.date, max: A.today(), text: f.date === A.today() ? 'today' : short(f.date), pick: function (v) { if (v) { f.date = v; draw(); } } }))),
+          h('div.sheet-foot', { key: 'z' }, e ? h('button.btn.danger', { type: 'button', text: 'Remove', onclick: function () { var u = A.change(function (s) { s.earnings = s.earnings.filter(function (y) { return y.id !== id; }); }); A.closeSheet(); A.toast('Removed', u); } }) : null, h('span.grow'), h('button.btn.lit', { type: 'button', 'data-fk': 'ea-save', text: e ? 'Save' : 'Add', onclick: save })));
+      }
+      draw(); if (!e) focusOn(box);
+      A.askFirst({ fresh: !e, now: function () { return [f.amount.trim(), f.note.trim(), f.date].join('|'); }, save: save, redraw: draw });
+    }, 'earning');
+  }
+  function targetBox(k, label) {
+    var v = A.profile()[k];
+    return h('label.wk-goal', { key: 'g' }, h('span', { text: 'Target' }), h('input.field.num', { type: 'text', inputmode: 'decimal', value: v ? gbp(v) : '', placeholder: '\u00a3', 'aria-label': label + ' earnings target in pounds', 'data-fk': k, maxlength: 14, onchange: function () {
+      var t = this.value.trim(), n = t ? amount(t) : null; if (t && n == null) { this.value = v ? gbp(v) : ''; A.toast('Type an amount, like 3000, or leave it empty.'); return; } setProfile(k, n, n ? label + ' target saved' : label + ' target removed');
+    } }));
+  }
+  function moneyPanel(x, k, title, label) {
+    return h('section.panel.glass.lens.wk-target', { key: k, 'aria-label': title }, h('div.head', { key: 'h' }, h('h2', { text: title }), targetBox(k, label)), h('p.wk-big', { key: 'b' }, h('b', { text: gbp(x.got) }), x.goal ? h('span', { text: ' of ' + gbp(x.goal) }) : null), pbar(x.goal ? x.got / x.goal : 0, x.goal ? Math.round(x.got / x.goal * 100) + ' percent of target' : 'No target'), h('p.dim', { key: 'g2', text: toGo(x) }));
+  }
+  A.views.earnings = {
+    render: function (box) {
+      var t = A.today(), m = money(t), l = S.get().earnings.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }), w = weekOf(t), weeks = [], i, d, top;
+      for (i = 7; i >= 0; i--) { d = D.addDays(w, -7 * i); weeks.push({ d: d, n: sum(d, D.addDays(d, 6)) }); }
+      top = Math.max.apply(null, weeks.map(function (x) { return x.n; }).concat(m.week.goal || 0, 1));
+      A.patch(box, h('div.pageview.workview', null, bar('Earnings', 'Add earnings', 'ea-add', function () { editEarning(null); }),
+        h('div.wk-two', { key: 't' }, moneyPanel(m.week, 'earnWeek', 'This week', 'Weekly'), moneyPanel(m.month, 'earnMonth', D.MONTH_NAMES[D.parts(t).m - 1], 'Monthly')),
+        h('div.wk-two.fillup', { key: 'u' },
+          h('section.panel.glass.lens', { key: 'c', 'aria-label': 'Last 8 weeks' }, h('div.head', null, h('h2', { text: 'Last 8 weeks' }), m.week.goal ? h('span.meta', { text: many(weeks.filter(function (x) { return x.n >= m.week.goal; }).length, 'week') + ' on target' }) : null),
+            h('div.wk-bars', null, weeks.map(function (x) { return h('div', { key: x.d, title: 'Week of ' + short(x.d) + ': ' + gbp(x.n) }, h('small', { text: x.n ? gbp(Math.round(x.n)) : '' }), h('i' + (m.week.goal && x.n >= m.week.goal ? '.hit' : ''), { style: 'height:' + (x.n / top * 100).toFixed(1) + '%' }), h('span', { text: short(x.d) })); }))),
+          h('section.panel.glass.lens', { key: 'l', 'aria-label': 'What you earned' }, h('div.head', null, h('h2', { text: 'What you earned' })),
+            l.length ? h('ul.list.scroll.wk-list', null, l.slice(0, 200).map(function (e) { return h('li', { key: e.id }, h('button.wk-row', { type: 'button', 'data-fk': 'er-' + e.id, onclick: function () { editEarning(e.id); } }, h('span.wk-t', { text: e.note || 'Earnings', dir: 'auto' }), h('small', { text: D.label(e.date, t) }), h('b', { text: gbp(e.amount) }))); }))
+              : h('div.empty', null, h('p', { text: 'Add what you earn as jobs are done and it counts towards both targets.' }))))));
+    }
+  };
+  A.earnCard = function (box) {
+    var m = money(A.today());
+    function line(k, x, l) { return h('div.wk-mini', { key: k }, h('p', null, h('span', { text: l }), h('b', { text: gbp(x.got) })), pbar(x.goal ? x.got / x.goal : 0, l + ' ' + gbp(x.got)), h('small', { text: toGo(x) })); }
+    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Earnings', 'earnings', 'ec-go'), h('button.icon-btn.small', { type: 'button', title: 'Add earnings', 'aria-label': 'Add earnings', 'data-fk': 'ec-add', onclick: function () { editEarning(null); } }, icon('plus'))), line('w', m.week, 'This week'), line('m', m.month, D.MONTH_NAMES[D.parts(A.today()).m - 1]));
+  };
+
+  /* ================= content ================= */
+  function postedIn(b, from) { var to = D.addDays(from, 6); return S.get().posts.filter(function (x) { return x.brand === b && x.stage === 'posted' && x.date >= from && x.date <= to; }).length; }
+  /* weeks in a row on target. This week only counts once it is reached. */
+  function run(hit) { var w = weekOf(A.today()), n = hit(w) ? 1 : 0, i; for (i = 1; i < 520 && hit(D.addDays(w, -7 * i)); i++) n++; return n; }
+  function move(id, to) { var u = A.change(function (s) { var y = A.byId(s.posts, id); if (y) { y.stage = to; if (to === 'posted') y.date = A.today(); } }); if (u) A.toast(to === 'posted' ? 'Posted' : 'Ready to post', u); }
+  function editPost(id, brand) {
+    var e = id && A.byId(S.get().posts, id); form = e ? { title: e.title, brand: e.brand, stage: e.stage, on: e.on.slice(), date: e.date || A.today() } : { title: '', brand: brand || 'rr', stage: 'idea', on: [], date: A.today() };
+    A.openSheet(e ? 'Change post' : 'New post', function (box) {
+      var f = form;
+      function save() {
+        var n = f.title.trim(), u; if (!n) { focusOn(box); return; }
+        u = A.change(function (s) { var y = id && A.byId(s.posts, id); if (!y) { y = { id: S.uid(), created: A.today() }; s.posts.push(y); } y.title = n; y.brand = f.brand; y.stage = f.stage; y.on = f.on.slice(); y.date = f.stage === 'posted' ? f.date : null; });
+        A.closeSheet(); if (u) A.toast(id ? 'Saved' : 'Added to ' + nameOf(f.brand), u);
+      }
+      function seg(label, l, k) { return h('div.wk-pick', { key: k }, h('span', { text: label }), h('div.seg', { role: 'group', 'aria-label': label }, l.map(function (x) { return h('button', { type: 'button', text: x[1], 'aria-pressed': String(f[k] === x[0]), 'data-fk': 'po-' + k + x[0], onclick: function () { f[k] = x[0]; draw(); } }); }))); }
+      function draw() {
+        A.patch(box, head(e ? 'Change post' : 'What\u2019s the post?'), h('div.wk-form', { key: 'f' },
+          h('input.field', { type: 'text', value: f.title, placeholder: 'Like: before and after, Ely bungalow', 'aria-label': 'Post', 'data-fk': 'po-t', 'data-draft': true, maxlength: 300, autocomplete: 'off', dir: 'auto', oninput: function () { f.title = this.value; }, onkeydown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } } }),
+          seg('For', BRANDS, 'brand'), seg('Stage', STAGES, 'stage'),
+          h('div.wk-pick', { key: 'on' }, h('span', { text: 'Where' }), h('div.known', null, PLACES.map(function (x) { return h('button.chip', { type: 'button', text: x, 'aria-pressed': String(f.on.indexOf(x) >= 0), 'data-fk': 'po-p' + x, onclick: function () { var i = f.on.indexOf(x); if (i >= 0) f.on.splice(i, 1); else f.on.push(x); draw(); } }); }))),
+          f.stage === 'posted' ? h('div.sincebox', { key: 'd' }, h('span', { text: 'Posted on' }), A.dayButton({ fk: 'po-d', date: f.date, max: A.today(), text: f.date === A.today() ? 'today' : short(f.date), pick: function (v) { if (v) { f.date = v; draw(); } } })) : null),
+          h('div.sheet-foot', { key: 'z' }, e ? h('button.btn.danger', { type: 'button', text: 'Remove', onclick: function () { var u = A.change(function (s) { s.posts = s.posts.filter(function (y) { return y.id !== id; }); }); A.closeSheet(); A.toast('Removed', u); } }) : null, h('span.grow'), h('button.btn.lit', { type: 'button', 'data-fk': 'po-save', text: e ? 'Save' : 'Add', onclick: save })));
+      }
+      draw(); if (!e) focusOn(box);
+      A.askFirst({ fresh: !e, now: function () { return JSON.stringify([f.title.trim(), f.brand, f.stage, f.on.slice().sort(), f.date]); }, save: save, redraw: draw });
+    }, 'post');
+  }
+  function goalStep(b) {
+    var g = A.profile().postGoals[b] || 0;
+    function set(n) { var u = A.change(function (s) { if (n) s.profile.postGoals[b] = n; else delete s.profile.postGoals[b]; }); if (u) A.toast(n ? many(n, 'post') + ' a week' : 'Target removed', u); }
+    return h('div.wk-step', { role: 'group', 'aria-label': 'Weekly target for ' + nameOf(b) }, h('button.icon-btn.small', { type: 'button', disabled: !g, 'aria-label': 'Fewer', 'data-fk': 'pg-l' + b, onclick: function () { set(g - 1); } }, icon('minus')), h('span', { text: g ? g + ' a week' : 'Set target' }), h('button.icon-btn.small', { type: 'button', disabled: g >= 50, 'aria-label': 'More', 'data-fk': 'pg-m' + b, onclick: function () { set(g + 1); } }, icon('plus')));
+  }
+  A.views.content = {
+    render: function (box) {
+      var t = A.today(), w = weekOf(t), all = S.get().posts, p = A.profile();
+      A.patch(box, h('div.pageview.workview', null, bar('Content', 'New post', 'po-add', function () { editPost(null); }),
+        h('div.wk-three', { key: 'g' }, BRANDS.map(function (b) {
+          var g = p.postGoals[b[0]] || 0, n = postedIn(b[0], w), l = all.filter(function (x) { return x.brand === b[0]; }), todo = l.filter(function (x) { return x.stage !== 'posted'; }).sort(function (x, y) { return (x.stage === 'made' ? 0 : 1) - (y.stage === 'made' ? 0 : 1); }), done = l.filter(function (x) { return x.stage === 'posted'; }).sort(function (x, y) { return x.date < y.date ? 1 : -1; }), r = g ? run(function (d) { return postedIn(b[0], d) >= g; }) : 0;
+          function row(x) { return h('li', { key: x.id }, h('button.wk-row', { type: 'button', 'data-fk': 'pr-' + x.id, onclick: function () { editPost(x.id); } }, h('span.wk-t', { text: x.title, dir: 'auto' }), h('small', { text: [x.stage === 'posted' ? D.label(x.date, t) : x.stage === 'made' ? 'Ready to post' : 'Idea'].concat(x.on).join(' \u00b7 ') })), NEXT[x.stage] ? h('button.btn.small', { type: 'button', text: x.stage === 'idea' ? 'Made it' : 'Posted', 'data-fk': 'pn-' + x.id, onclick: function () { move(x.id, NEXT[x.stage]); } }) : null); }
+          return h('section.panel.glass.lens', { key: b[0], 'aria-label': b[1] }, h('div.head', { key: 'h' }, h('h2', { text: b[1] }), goalStep(b[0])),
+            h('p.wk-big', { key: 'b' }, h('b', { text: n }), h('span', { text: (g ? ' of ' + g : '') + ' posted this week' })), pbar(g ? n / g : 0, n + ' posted'), h('p.dim', { key: 'r', text: g ? (r ? many(r, 'week') + ' in a row on target' : many(Math.max(0, g - n), 'post') + ' to go') : 'Set a weekly target to start a run' }),
+            h('ul.list.scroll.wk-list', { key: 'l' }, todo.length ? h('li.wk-sub', { key: 't1' }, h('h3', { text: 'Up next' })) : null, todo.map(row), done.length ? h('li.wk-sub', { key: 't2' }, h('h3', { text: 'Posted' })) : null, done.slice(0, 30).map(row)),
+            h('button.btn', { type: 'button', key: 'a', 'data-fk': 'pa-' + b[0], onclick: function () { editPost(null, b[0]); } }, icon('plus'), 'Add an idea'));
+        }))));
+    }
+  };
+  A.contentCard = function (box) {
+    var w = weekOf(A.today()), p = A.profile();
+    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Content', 'content', 'cc-go'), h('button.icon-btn.small', { type: 'button', title: 'New post', 'aria-label': 'New post', 'data-fk': 'cc-add', onclick: function () { editPost(null); } }, icon('plus'))),
+      BRANDS.map(function (b) { var g = p.postGoals[b[0]] || 0, n = postedIn(b[0], w); return h('div.wk-mini', { key: b[0] }, h('p', null, h('span', { text: b[1] }), h('b', { text: g ? n + ' of ' + g : n })), pbar(g ? n / g : 0, b[1] + ' ' + n)); }));
+  };
+
+  /* ================= workout consistency ================= */
+  function logged(d) { return T.isDone(T.sessionOn(S.get().workout, d)); }
+  function trained(d) { return !!S.get().trained[d] || logged(d); }
+  function daysIn(w) { var n = 0, i; for (i = 0; i < 7; i++) if (trained(D.addDays(w, i))) n++; return n; }
+  function tick(d) {
+    if (d > A.today()) return; if (logged(d)) { A.toast('That day has a workout logged, so it counts by itself.'); return; }
+    var on = !S.get().trained[d], u = A.change(function (s) { if (on) s.trained[d] = 1; else delete s.trained[d]; }); if (u) A.toast(on ? 'Trained ' + D.label(d, A.today()).toLowerCase().replace(/^(?!today|yesterday)/, 'on ') : 'Taken off', u);
+  }
+  function first() { var l = Object.keys(S.get().trained).concat(S.get().workout.sessions.filter(T.isDone).map(function (s) { return s.date; })).sort(); return l[0] || null; }
+  function facts() {
+    var t = A.today(), w = weekOf(t), g = A.profile().trainGoal, f = first(), o = { goal: g, now: daysIn(w), run: 0, best: 0, hit: 0, weeks: 0 }, d, n = 0;
+    if (f && g) for (d = weekOf(f); d <= w; d = D.addDays(d, 7)) { var ok = daysIn(d) >= g; if (d === w && !ok) break; o.weeks++; if (ok) { n++; o.hit++; } else n = 0; o.best = Math.max(o.best, n); }
+    o.run = n; return o;
+  }
+  A.views.consistency = {
+    render: function (box) {
+      var t = A.today(), w = weekOf(t), o = facts(), weeks = [], i, on = trained(t), m = D.startOfMonth(t), md = 0, d;
+      for (i = 11; i >= 0; i--) weeks.push(D.addDays(w, -7 * i)); for (d = m; d <= t; d = D.addDays(d, 1)) if (trained(d)) md++;
+      function stat(k, v, l) { return h('div.wk-stat', { key: k }, h('b', { text: v }), h('span', { text: l })); }
+      A.patch(box, h('div.pageview.workview', null, h('div.bar', { key: 'bar' }, h('h1.title.fadein', { text: 'Consistency' }), h('span.grow'), h('button.btn' + (on ? '' : '.lit'), { type: 'button', 'data-fk': 'cn-today', 'aria-pressed': String(on), onclick: function () { tick(t); } }, icon('check'), on ? 'Trained today' : 'I trained today')),
+        h('div.wk-two', { key: 'a' },
+          h('section.panel.glass.lens.wk-target', { key: 'w', 'aria-label': 'This week' }, h('div.head', { key: 'h' }, h('h2', { text: 'This week' }), h('div.seg.tiny', { role: 'group', 'aria-label': 'Days to train each week' }, [2, 3, 4, 5, 6].map(function (n) { return h('button', { type: 'button', text: n, title: n + ' days a week', 'aria-label': n + ' days a week', 'aria-pressed': String(o.goal === n), 'data-fk': 'cn-g' + n, onclick: function () { setProfile('trainGoal', o.goal === n ? null : n, o.goal === n ? 'Target removed' : n + ' days a week'); } }); }))),
+            h('p.wk-big', { key: 'b' }, h('b', { text: o.now }), h('span', { text: o.goal ? ' of ' + o.goal + ' days' : o.now === 1 ? ' day trained' : ' days trained' })), pbar(o.goal ? o.now / o.goal : 0, o.now + ' days trained'), h('p.dim', { key: 't', text: !o.goal ? 'Pick how many days a week you want to train' : o.now >= o.goal ? 'Target reached' : many(o.goal - o.now, 'day') + ' to go' })),
+          h('section.panel.glass.lens.wk-stats', { key: 's', 'aria-label': 'Your run' }, stat('r', o.run, o.run === 1 ? 'week in a row' : 'weeks in a row'), stat('b', o.best, 'best run'), stat('m', md, 'days in ' + D.MONTH_NAMES[D.parts(t).m - 1]), stat('p', o.weeks ? Math.round(o.hit / o.weeks * 100) + '%' : '\u2013', 'of weeks on target'))),
+        h('section.panel.glass.lens', { key: 'g', 'aria-label': 'Last 12 weeks' }, h('div.head', null, h('h2', { text: 'Last 12 weeks' }), h('span.meta', { text: 'Tap a day to change it' })),
+          h('div.wk-heat', null, h('div.wk-days', { key: 'l' }, h('small', { text: '' }), [0, 1, 2, 3, 4, 5, 6].map(function (i) { return h('span', { key: i, text: D.DAY_SHORT[D.dow(D.addDays(w, i))] }); })),
+            weeks.map(function (x) { return h('div', { key: x }, h('small', { text: short(x) }), [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = D.addDays(x, i), y = trained(d); return h('button' + (y ? '.on' : '') + (d === t ? '.now' : ''), { key: i, type: 'button', disabled: d > t, 'aria-pressed': String(y), 'aria-label': D.label(d, t) + (y ? ', trained' : ''), title: D.label(d, t), 'data-fk': 'ch-' + d, onclick: function () { tick(d); } }); })); })))));
+    }
+  };
+  A.consistCard = function (box) {
+    var t = A.today(), w = weekOf(t), o = facts(), on = trained(t);
+    A.patch(box, h('div.head', { key: 'h' }, A.cardHead('Consistency', 'consistency', 'kc-go')), h('p.wk-big', { key: 'b' }, h('b', { text: o.now }), h('span', { text: o.goal ? ' of ' + o.goal + ' days' : ' this week' })),
+      h('div.wk-seven', { key: 's' }, [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = D.addDays(w, i); return h('i' + (trained(d) ? '.on' : '') + (d === t ? '.now' : ''), { key: i, title: D.label(d, t) }); })), h('p.dim', { key: 'r', text: o.goal ? many(o.run, 'week') + ' in a row' : 'Set a weekly target' }),
+      h('button.btn.small' + (on ? '' : '.lit'), { type: 'button', key: 'x', 'data-fk': 'kc-t', 'aria-pressed': String(on), onclick: function () { tick(t); } }, icon('check'), on ? 'Trained' : 'I trained today'));
+  };
+  A.trainedOn = trained;
+})();
 </script>
 <script>WP.app.start();</script>
 </body>
